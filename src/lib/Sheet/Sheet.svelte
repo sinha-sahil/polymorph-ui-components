@@ -4,7 +4,12 @@
   import { prefersReducedMotion } from 'svelte/motion';
   import Button from '../Button/Button.svelte';
   import closeSvg from '$lib/assets/close.svg?raw';
-  import { deepActiveElement, focusableElements, lockDocumentScroll } from '$lib/utils';
+  import {
+    deepActiveElement,
+    focusableElements,
+    lockDocumentScroll,
+    trackFocusReturn
+  } from '$lib/utils';
 
   let {
     open = $bindable(false),
@@ -126,12 +131,14 @@
     handleKeyDown(event);
   }
 
-  function sheetAction(_node: HTMLElement) {
+  function sheetAction(node: HTMLElement) {
     const unlockScroll = lockDocumentScroll();
+    const returnFocus = trackFocusReturn(node);
     return {
       destroy() {
         unlockScroll();
-        restoreFocus();
+        returnFocus(openerElement);
+        openerElement = null;
       }
     };
   }

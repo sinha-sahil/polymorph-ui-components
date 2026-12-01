@@ -7,7 +7,8 @@
     createDebouncer,
     deepActiveElement,
     focusableElements,
-    lockDocumentScroll
+    lockDocumentScroll,
+    trackFocusReturn
   } from '../utils';
   import Button from '$lib/Button/Button.svelte';
 
@@ -95,12 +96,11 @@
 
   function holdFocus(dialog: HTMLElement) {
     const opener = returnTarget(dialog);
+    const returnFocus = trackFocusReturn(dialog);
     dialog.focus();
     return {
       destroy() {
-        if (opener !== null && opener.isConnected) {
-          opener.focus();
-        }
+        returnFocus(opener);
       }
     };
   }
