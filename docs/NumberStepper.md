@@ -73,11 +73,21 @@ Override these custom properties to theme the component.
 | `--number-stepper-button-background`       | `transparent`       | background        | Background of the buttons.                               |
 | `--number-stepper-button-color`            | `currentColor`      | color             | Icon colour of the buttons.                              |
 | `--number-stepper-button-hover-background` | `transparent`       | background        | Background of a hovered button.                          |
+| `--number-stepper-button-hover-color` | `--number-stepper-button-color` | color        | Icon colour of a hovered button. |
+| `--number-stepper-button-disabled-color` | `--number-stepper-button-color` | color        | Icon colour of a disabled button. |
+| `--number-stepper-decrement-background` | `--number-stepper-button-background` | background   | Background of the decrement button. |
+| `--number-stepper-decrement-hover-background` | `--number-stepper-button-hover-background` | background   | Background of the hovered decrement button. |
+| `--number-stepper-decrement-color` | `--number-stepper-button-color` | color        | Icon colour of the decrement button. |
+| `--number-stepper-increment-background` | `--number-stepper-button-background` | background   | Background of the increment button. |
+| `--number-stepper-increment-hover-background` | `--number-stepper-button-hover-background` | background   | Background of the hovered increment button. |
+| `--number-stepper-increment-color` | `--number-stepper-button-color` | color        | Icon colour of the increment button. |
 | `--number-stepper-button-padding`          | `6px`               | padding           | Padding inside each button.                              |
+| `--number-stepper-button-size` | `fit-content` | width, height | Width and height of each button. |
 | `--number-stepper-button-border-radius`    | `6px`               | border-radius     | Corner rounding of each button.                          |
 | `--number-stepper-button-disabled-opacity` | `0.4`               | opacity           | Opacity of a disabled button, and of both buttons while a change is pending. |
 | `--number-stepper-icon-size`               | `14px`              | width, height     | Size of the button icons.                                |
 | `--number-stepper-value-min-width`         | `24px`              | min-width         | Minimum width of the value, so the control doesn't jump. |
+| `--number-stepper-divider` | `none`  | border-inline | Line between the value and each button, e.g. `1px solid #e4e4e7`. |
 | `--number-stepper-value-font-size`         | `14px`              | font-size         | Font size of the value.                                  |
 | `--number-stepper-value-font-weight`       | `500`               | font-weight       | Font weight of the value.                                |
 | `--number-stepper-value-font-variant-numeric` | `tabular-nums`   | font-variant-numeric | Digit style of the value; tabular digits keep its width steady. |

@@ -63,7 +63,7 @@
   aria-busy={pending}
   data-pw={testId}
 >
-  <div class="number-stepper-button">
+  <div class="number-stepper-button decrement">
     <Button
       bind:this={decrementButton}
       ariaLabel={decrementLabel}
@@ -86,7 +86,7 @@
       {value}
     {/if}
   </span>
-  <div class="number-stepper-button">
+  <div class="number-stepper-button increment">
     <Button
       bind:this={incrementButton}
       ariaLabel={incrementLabel}
@@ -117,14 +117,48 @@
   }
 
   .number-stepper-button {
-    --button-color: var(--number-stepper-button-background, transparent);
-    --button-text-color: var(--number-stepper-button-color, currentColor);
-    --button-hover-color: var(--number-stepper-button-hover-background, transparent);
+    --button-width: var(--number-stepper-button-size, fit-content);
+    --button-height: var(--number-stepper-button-size, fit-content);
     --button-padding: var(--number-stepper-button-padding, 6px);
     --button-border: none;
     --button-border-radius: var(--number-stepper-button-border-radius, 6px);
+    --button-hover-text-color: var(--number-stepper-button-hover-color, var(--button-text-color));
+    --button-disabled-text-color: var(
+      --number-stepper-button-disabled-color,
+      var(--button-text-color)
+    );
     --button-disabled-opacity: var(--number-stepper-button-disabled-opacity, 0.4);
     display: flex;
+  }
+
+  .decrement {
+    --button-color: var(
+      --number-stepper-decrement-background,
+      var(--number-stepper-button-background, transparent)
+    );
+    --button-hover-color: var(
+      --number-stepper-decrement-hover-background,
+      var(--number-stepper-button-hover-background, transparent)
+    );
+    --button-text-color: var(
+      --number-stepper-decrement-color,
+      var(--number-stepper-button-color, currentColor)
+    );
+  }
+
+  .increment {
+    --button-color: var(
+      --number-stepper-increment-background,
+      var(--number-stepper-button-background, transparent)
+    );
+    --button-hover-color: var(
+      --number-stepper-increment-hover-background,
+      var(--number-stepper-button-hover-background, transparent)
+    );
+    --button-text-color: var(
+      --number-stepper-increment-color,
+      var(--number-stepper-button-color, currentColor)
+    );
   }
 
   .pending .number-stepper-button {
@@ -145,7 +179,10 @@
     --loader-after-width: calc(var(--number-stepper-loader-size, 14px) * 0.75);
     --loader-after-height: calc(var(--number-stepper-loader-size, 14px) * 0.75);
     display: flex;
+    align-self: stretch;
+    align-items: center;
     justify-content: center;
+    border-inline: var(--number-stepper-divider, none);
     min-width: var(--number-stepper-value-min-width, 24px);
     font-size: var(--number-stepper-value-font-size, 14px);
     font-weight: var(--number-stepper-value-font-weight, 500);
