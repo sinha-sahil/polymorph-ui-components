@@ -47,6 +47,7 @@ An action button that supports two loader modes: a circular spinner overlay or a
 | ariaLabel       | `string`                          | No       | `-`        | Accessible label for the button. Used when the button has only an icon and no visible text.                                                                                                                                |
 | ariaExpanded    | `boolean`                         | No       | `-`        | Sets `aria-expanded` on the button element. Use when the button controls an expandable region (dropdown, accordion, etc.).                                                                                                 |
 | ariaSelected    | `boolean`                         | No       | `-`        | Sets `aria-selected` on the button element. Use when the button represents a selectable option (e.g., inside an autocomplete dropdown or tab-like pattern).                                                                |
+| ariaPressed | `boolean` | No       | `-`     | Sets `aria-pressed` on the button element. Use when the button toggles something on or off (e.g., a size or filter option). |
 | role            | `string`                          | No       | `-`        | Overrides the default ARIA role of the button element. Use `'option'` when the button represents a selectable item in a listbox pattern, or `'tab'` for tab-like navigation.                                               |
 | classes         | `string`                          | No       | `-`        | CSS class string applied to the component's top-level element. Useful for theming — define classes with CSS variable overrides (e.g., `.btn-primary { --button-color: #0070f3; }`) and pass them to create variant styles. |
 
@@ -96,6 +97,9 @@ Override these custom properties to theme the component.
 | `--button-opacity`                                 | `1`                            | opacity            | Opacity of the button.                                                                                    |
 | `--button-border`                           | `none`                         | border             | Border style of the button.                                                                               |
 | `--button-justify-content`                  | `center`                       | justify-content    | Horizontal alignment of content inside the button (flex justify-content).                                 |
+| `--button-align-items` | `center` | align-items  | Cross-axis alignment of content inside the button (flex align-items). |
+| `--button-text-align` | `center` | text-align   | Text alignment inside the button. |
+| `--button-overflow` | `visible` | overflow     | Overflow of the button, e.g. `hidden` to clip content to the rounded corners. |
 | `--button-content-flex-direction`           | `row`                          | flex-direction     | Layout direction of icon/text inside the button (row or column).                                          |
 | `--button-content-gap`                      | `16px`                         | gap                | Gap between icon and text inside the button.                                                              |
 | `--button-visibility`                       | `visible`                      | visibility         | Controls button visibility (visible/hidden).                                                              |
@@ -121,6 +125,9 @@ Override these custom properties to theme the component.
 | `--button-hover-border`                     | inherits `--button-border`     | border             | Border style on hover.                                                                                    |
 | `--button-hover-transform`                  | `-`                            | transform          | CSS transform applied on hover (e.g., `scale(1.05)`). Allows hover scale effects without `:global()`.    |
 | `--button-hover-opacity`                    | `var(--button-opacity, 1)`     | opacity            | Opacity on hover, for a fade effect without overriding the background colour.                             |
+| `--button-hover-box-shadow` | inherits `--button-box-shadow` | box-shadow   | Box shadow on hover. |
+| `--button-focus-outline` | browser default | outline      | Outline when the button has keyboard focus (`:focus-visible`). |
+| `--button-focus-outline-offset` | browser default | outline-offset | Offset of the keyboard focus outline. |
 | `--button-active-transform`                 | `-`                            | transform          | CSS transform applied on active/pressed state (e.g., `scale(0.95)`). Allows press-down effects without `:global()`. |
 | `--button-progress-loader-background-color` | `#00000030`                    | background         | Background color of the progress bar overlay.                                                             |
 | `--button-progress-loader-duration`         | `8s`                           | animation-duration | Duration of the progress bar fill animation.                                                              |

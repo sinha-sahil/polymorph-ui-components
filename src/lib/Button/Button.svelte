@@ -13,6 +13,7 @@
     ariaLabel,
     ariaExpanded,
     ariaSelected,
+    ariaPressed,
     role,
     onclick,
     onkeyup = () => {},
@@ -56,6 +57,7 @@
     aria-label={ariaLabel}
     aria-expanded={ariaExpanded}
     aria-selected={ariaSelected}
+    aria-pressed={ariaPressed}
     {role}
   >
     {#if showLoader && loaderType === 'Circular'}
@@ -97,7 +99,9 @@
     border: var(--button-border, none);
     display: flex;
     justify-content: var(--button-justify-content, center);
-    align-items: center;
+    align-items: var(--button-align-items, center);
+    text-align: var(--button-text-align, center);
+    overflow: var(--button-overflow, visible);
     flex-direction: var(--button-content-flex-direction, row);
     gap: var(--button-content-gap, 16px);
     visibility: var(--button-visibility, visible);
@@ -138,6 +142,12 @@
     border: var(--button-hover-border, var(--button-border, none));
     transform: var(--button-hover-transform);
     opacity: var(--button-hover-opacity, var(--button-opacity, 1));
+    box-shadow: var(--button-hover-box-shadow, var(--button-box-shadow, none));
+  }
+
+  button:focus-visible {
+    outline: var(--button-focus-outline, revert);
+    outline-offset: var(--button-focus-outline-offset, revert);
   }
 
   button:active:not(:disabled) {
