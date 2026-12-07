@@ -28,7 +28,7 @@
 >
   {#if typeof svg === 'string' && svg.length > 0}
     <!-- eslint-disable svelte/no-at-html-tags -->
-    <span class="icon-svg">{@html svg}</span>
+    <span class="icon-svg" aria-hidden="true">{@html svg}</span>
   {:else if icon}
     <img src={icon} alt="" />
   {/if}
@@ -53,6 +53,8 @@
     height: var(--icon-height, 20px);
     width: var(--icon-width, 20px);
     padding: var(--icon-padding, 4px);
+    opacity: var(--icon-opacity, 1);
+    transition: var(--icon-transition, none);
   }
 
   .icon-svg {
@@ -63,6 +65,8 @@
     height: var(--icon-height, 20px);
     padding: var(--icon-padding, 4px);
     color: var(--icon-svg-color, currentColor);
+    opacity: var(--icon-opacity, 1);
+    transition: var(--icon-transition, none);
   }
 
   .icon-svg :global(svg) {

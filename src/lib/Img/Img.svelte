@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { ImgProperties } from './properties';
 
-  let { src, alt, fallback, onerror, testId, classes }: ImgProperties = $props();
+  let { src, alt, fallback, onerror, onload, testId, classes }: ImgProperties = $props();
 
   let currentSrc = $derived(src);
 
@@ -14,17 +14,26 @@
   }
 </script>
 
-<img class={classes ?? ''} src={currentSrc} {alt} onerror={handleFallback} data-pw={testId} />
+<img
+  class={classes ?? ''}
+  src={currentSrc}
+  {alt}
+  onerror={handleFallback}
+  {onload}
+  data-pw={testId}
+/>
 
 <style>
   img {
     object-fit: var(--image-object-fit);
+    object-position: var(--image-object-position, center);
     height: var(--image-height, 24px);
     width: var(--image-width, 24px);
     padding: var(--image-padding, 0px);
     border-radius: var(--image-border-radius, 0px);
     margin: var(--image-margin, 0px);
     filter: var(--image-filter, none);
+    opacity: var(--image-opacity, 1);
     flex-shrink: var(--image-flex-shrink);
     background: var(--image-background);
     border: var(--image-border);

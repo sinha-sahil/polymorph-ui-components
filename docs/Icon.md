@@ -28,6 +28,8 @@ An icon component that displays an image or inline SVG with an optional text lab
 
 > **Note:** At least one of `icon` or `svg` should be provided. If both are provided, `svg` takes priority.
 
+> **Accessibility:** The icon itself is decorative: the image has `alt=""` and the inline SVG is `aria-hidden`. Give it meaning with `text`, or with an accessible name on the control around it.
+
 > **Security:** The `svg` prop uses `{@html}` for rendering and is **not sanitized**. Only pass trusted SVG markup — never pass unsanitized user input, as it may enable XSS attacks (e.g. `<svg onload="...">`).
 
 ## Events
@@ -50,6 +52,8 @@ Override these custom properties to theme the component.
 | `--icon-width`               | `20px`         | width          | Width of the icon image or SVG container.                                  |
 | `--icon-padding`             | `4px`          | padding        | Padding around the icon image or SVG container.                            |
 | `--icon-svg-color`           | `currentColor` | color          | Color of the inline SVG icon (only applies when using `svg` prop).         |
+| `--icon-opacity` | `1`     | opacity      | Opacity of the icon image or SVG. |
+| `--icon-transition` | `none`  | transition   | Transition of the icon, e.g. `color 0.2s ease` to fade an SVG colour change. |
 | `--icon-text-padding`        | `4px`          | padding        | Padding around the text label.                                             |
 | `--icon-text-direction`      | `column`       | flex-direction | Layout direction of the text area.                                         |
 | `--icon-text-font-size`      | `inherit`      | font-size      | Font size of the text label.                                               |

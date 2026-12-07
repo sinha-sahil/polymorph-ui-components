@@ -8,7 +8,8 @@
       fallback: { type: 'String', reflect: true },
       classes: { type: 'String' },
       testId: { type: 'String', attribute: 'test-id' },
-      onerror: { type: 'Object' }
+      onerror: { type: 'Object' },
+      onload: { type: 'Object' }
     }
   }}
 />
