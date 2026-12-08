@@ -100,6 +100,7 @@ export const componentNav: NavGroup[] = [
       { name: 'Banner', slug: 'banner' },
       { name: 'Progress', slug: 'progress' },
       { name: 'Gauge', slug: 'gauge' },
+      { name: 'Sparkline', slug: 'sparkline' },
       { name: 'Loader', slug: 'loader' },
       { name: 'LoadingDots', slug: 'loading-dots' },
       { name: 'Shimmer', slug: 'shimmer' },

@@ -116,6 +116,10 @@
     "description": "A full-circle ring gauge that displays a `value` clamped to 0-100 as a single SVG arc. Has an animated stroke-dashoffset transition and an optional centered percentage label. Uses SVG stroke-dasharray for the arc rendering."
   },
   {
+    "name": "Sparkline",
+    "description": "A small trend chart drawn from `values`, oldest first. `kind=\"line\"` (default) draws a line with a shaded area and a dot on the latest value; `kind=\"bars\"` draws one bar per value with the latest highlighted. Zero or negative values show as thin empty bars, and `NaN` or `Infinity` values leave a gap in the line or an empty bar. Fills its container; colors and sizes are set with `--sparkline-*` CSS variables."
+  },
+  {
     "name": "GridItem",
     "description": "A square grid cell with a header icon (top-right), centered main icon, and text label below. Clicking toggles a loading overlay animation (clip-path radial sweep). The `showLoader` state is bindable."
   },
