@@ -141,6 +141,24 @@
   </Table>
 </div>
 
+<!-- Compact Rows with Number Columns -->
+<h3>Compact Rows with Number Columns</h3>
+<div
+  class="demo-row"
+  style="max-width: 600px; --table-header-height: 40px; --table-content-height: 56px; --table-header-padding: 0 12px; --table-content-padding: 8px 12px; --table-header-first-padding: 0 12px 0 20px; --table-content-first-padding: 8px 12px 8px 20px; --table-header-last-padding: 0 20px 0 12px; --table-content-last-padding: 8px 20px 8px 12px; --table-header-white-space: nowrap; --table-word-break: normal;"
+>
+  <Table
+    sortable={false}
+    numericColumns={[1, 2]}
+    tableHeaders={['Merchant', 'Orders', 'Revenue']}
+    tableData={[
+      ['Casa Lumina', 1240, '₹4,82,000'],
+      ['Northwind Traders', 86, '₹31,500'],
+      ['Blue Harbor', 9, '₹2,140']
+    ]}
+  />
+</div>
+
 <style>
   :global(.custom-cell-table th:nth-child(1)),
   :global(.custom-cell-table td:nth-child(1)) {

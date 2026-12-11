@@ -12,6 +12,7 @@ export type OptionalTableProperties = {
   tableData?: Array<TableCellValue[]>;
   sortable?: boolean;
   sortableColumns?: number[];
+  numericColumns?: number[];
   stickyHeader?: boolean;
   isTableScrollable?: boolean;
   isContentScrollable?: boolean;

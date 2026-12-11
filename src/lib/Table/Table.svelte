@@ -11,6 +11,7 @@
     tableData = [],
     sortable = true,
     sortableColumns,
+    numericColumns = [],
     stickyHeader = false,
     isTableScrollable = false,
     isContentScrollable = false,
@@ -118,7 +119,11 @@
       <thead>
         <tr>
           {#each tableHeaders as header, colIndex (colIndex)}
-            <th class="table-header" class:table-header-sticky={isStickyHeader}>
+            <th
+              class="table-header"
+              class:table-header-sticky={isStickyHeader}
+              class:table-numeric={numericColumns.includes(colIndex)}
+            >
               <span class="table-header-content">
                 {header}
                 {#if isColumnSortable(colIndex)}
@@ -175,7 +180,7 @@
               tabindex={isRowClickable ? 0 : null}
             >
               {#each row as cellValue, colIndex (colIndex)}
-                <td class="table-content">
+                <td class="table-content" class:table-numeric={numericColumns.includes(colIndex)}>
                   <div class={isContentScrollable ? 'scrollable-content' : ''}>
                     {#if typeof cell === 'function'}
                       {@render cell(cellValue, rowIndex, colIndex)}
@@ -223,10 +228,58 @@
   .table-header,
   .table-content {
     border: var(--table-inner-border, none);
-    padding: var(--table-padding, 12px 16px);
     text-align: var(--table-text-align, left);
     width: var(--table-column-width);
-    word-break: break-all;
+    word-break: var(--table-word-break, break-all);
+  }
+
+  .table-header {
+    height: var(--table-header-height);
+    padding: var(--table-header-padding, var(--table-padding, 12px 16px));
+    border-bottom: var(--table-header-border-bottom, var(--table-inner-border, none));
+    white-space: var(--table-header-white-space, inherit);
+  }
+
+  .table-content {
+    height: var(--table-content-height);
+    padding: var(--table-content-padding, var(--table-padding, 12px 16px));
+  }
+
+  .table-header:first-child {
+    padding: var(
+      --table-header-first-padding,
+      var(--table-header-padding, var(--table-padding, 12px 16px))
+    );
+  }
+
+  .table-header:last-child {
+    padding: var(
+      --table-header-last-padding,
+      var(--table-header-padding, var(--table-padding, 12px 16px))
+    );
+  }
+
+  .table-content:first-child {
+    padding: var(
+      --table-content-first-padding,
+      var(--table-content-padding, var(--table-padding, 12px 16px))
+    );
+  }
+
+  .table-content:last-child {
+    padding: var(
+      --table-content-last-padding,
+      var(--table-content-padding, var(--table-padding, 12px 16px))
+    );
+  }
+
+  .table-numeric {
+    text-align: var(--table-numeric-text-align, right);
+    font-variant-numeric: var(--table-numeric-font-variant-numeric, tabular-nums);
+  }
+
+  .table-numeric .table-header-content {
+    justify-content: var(--table-numeric-header-justify-content, flex-end);
   }
 
   .scrollable-content {

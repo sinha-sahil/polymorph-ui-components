@@ -8,6 +8,7 @@
       tableData: { type: 'Object' },
       sortable: { type: 'Boolean', reflect: true },
       sortableColumns: { type: 'Object' },
+      numericColumns: { type: 'Object' },
       stickyHeader: { type: 'Boolean', reflect: true, attribute: 'sticky-header' },
       isTableScrollable: { type: 'Boolean', reflect: true, attribute: 'is-table-scrollable' },
       isContentScrollable: { type: 'Boolean', attribute: 'is-content-scrollable' },

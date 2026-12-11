@@ -96,6 +96,23 @@ Control individual column widths via CSS using the `classes` prop and `nth-child
 
 For a uniform column width across all columns, use the `--table-column-width` CSS variable instead.
 
+### Number Columns and Row Sizes
+
+Use `numericColumns` to right-align figures, and the padding and height variables to size rows. Each new variable falls back to today's value, so tables that don't set them look the same.
+
+```svelte
+<Table
+  sortable={false}
+  numericColumns={[1]}
+  tableHeaders={['Merchant', 'Orders']}
+  tableData={data}
+  --table-header-height="40px"
+  --table-content-height="56px"
+  --table-content-first-padding="8px 12px 8px 20px"
+  --table-word-break="normal"
+/>
+```
+
 ### Empty State
 
 Show a placeholder when `tableData` is empty:
@@ -117,6 +134,7 @@ Show a placeholder when `tableData` is empty:
 | tableData           | `Array<TableCellValue[]>`              | No       | `[]`             | Array of row arrays. Each row is an array of cell values (string, number, or boolean). Columns correspond to tableHeaders by index.                                    |
 | sortable            | `boolean`                              | No       | `true`           | When false, disables sorting on all columns. Sort buttons are hidden.                                                                                                  |
 | sortableColumns     | `number[]`                             | No       | `-`              | Array of column indices that are sortable. When provided, only these columns show sort buttons. Other columns are non-sortable regardless of the `sortable` prop.      |
+| numericColumns      | `number[]`                             | No       | `[]`             | Column indices that hold figures. Their header and cells are right-aligned and use even-width digits (see Number Columns variables). |
 | stickyHeader        | `boolean`                              | No       | `false`          | When true, the header row sticks to the top during scroll. Works with `isTableScrollable` or any parent scroll container. Offset via `--table-header-sticky-top`.      |
 | isTableScrollable   | `boolean`                              | No       | `false`          | When true, creates a bounded scroll area on the table container. Headers are automatically sticky. Use `--table-container-height` to set the scroll area height.       |
 | isContentScrollable | `boolean`                              | No       | `false`          | When true, individual cell content scrolls vertically if it overflows the fixed cell height.                                                                           |
@@ -170,6 +188,13 @@ Override these custom properties to theme the component.
 | `--table-row-border`         | `1px solid #e4e4e7` | border-bottom | Border on the bottom of each data row. Subtle row separators.                                              |
 | `--table-row-last-border`    | `none`              | border-bottom | Border on the last data row. Set to match `--table-row-border` if needed.                                  |
 | `--table-padding`            | `12px 16px`         | padding       | Padding inside table cells.                                                                                |
+| `--table-header-padding`     | `--table-padding`   | padding       | Padding of header cells only. Falls back to `--table-padding`. |
+| `--table-content-padding`    | `--table-padding`   | padding       | Padding of data cells only. Falls back to `--table-padding`. |
+| `--table-header-first-padding` | `--table-header-padding` | padding | Padding of the first header cell. Use for a wider left edge. |
+| `--table-header-last-padding` | `--table-header-padding` | padding | Padding of the last header cell. Use for a wider right edge. |
+| `--table-content-first-padding` | `--table-content-padding` | padding | Padding of the first cell in each row. |
+| `--table-content-last-padding` | `--table-content-padding` | padding | Padding of the last cell in each row. |
+| `--table-word-break`         | `break-all`         | word-break    | How long words break inside cells. Set to `normal` to keep words whole. |
 | `--table-text-align`         | `left`              | text-align    | Text alignment inside table cells.                                                                         |
 | `--table-column-width`       | `-`                 | width         | Sets a uniform width for all table columns. Unset lets the table auto-size columns.                        |
 | `--table-scrollable-column-height` | `20px`              | height        | Height of scrollable cell content (when isContentScrollable).                                              |
@@ -186,6 +211,9 @@ Override these custom properties to theme the component.
 | `--table-header-text-transform` | `-`       | text-transform   | Text transform of header cells (e.g. `uppercase`, `capitalize`).                 |
 | `--table-header-color`          | `currentColor` | color            | Text color of header cells. Falls back to `--table-header-font-color`.           |
 | `--table-header-sticky-top`     | `0`       | top              | Top offset for sticky headers. Use when a fixed navbar is above the table.       |
+| `--table-header-height`         | `-`       | height           | Height of header cells. Unset lets the content decide. |
+| `--table-header-border-bottom`  | `--table-inner-border` | border-bottom | Line under the header row. |
+| `--table-header-white-space`    | `inherit` | white-space      | Set to `nowrap` to keep header text on one line. |
 
 ### Data Cells
 
@@ -195,6 +223,17 @@ Override these custom properties to theme the component.
 | `--table-content-font-size`   | `14px`    | font-size        | Font size of data cells.                                                        |
 | `--table-content-font-family` | `-`       | font-family      | Font family of data cells.                                                      |
 | `--table-content-color`       | `currentColor` | color            | Text color of data cells. Falls back to `--table-content-font-color`.           |
+| `--table-content-height`      | `-`       | height           | Height of data cells. Unset lets the content decide. |
+
+### Number Columns
+
+Applied to the columns listed in `numericColumns`.
+
+| Variable                                  | Default        | CSS Property         | Description                                      |
+| ----------------------------------------- | -------------- | -------------------- | ------------------------------------------------ |
+| `--table-numeric-text-align`              | `right`        | text-align           | Alignment of figures in number columns.          |
+| `--table-numeric-font-variant-numeric`    | `tabular-nums` | font-variant-numeric | Even-width digits so figures line up.            |
+| `--table-numeric-header-justify-content`  | `flex-end`     | justify-content      | Position of the header text in number columns.   |
 
 ### Rows
 
@@ -249,4 +288,4 @@ Tag: `<pui-table>`
 | `sort-desc-icon`    | `sortDescIcon`    | Custom descending sort icon.              |
 | `sort-default-icon` | `sortDefaultIcon` | Custom default (unsorted) sort icon.      |
 
-> **Note:** `tableHeaders`, `tableData`, and `sortableColumns` are arrays — set them via JavaScript properties. The `cell` snippet is parameterized and only available via JavaScript.
+> **Note:** `tableHeaders`, `tableData`, `sortableColumns` and `numericColumns` are arrays — set them via JavaScript properties. The `cell` snippet is parameterized and only available via JavaScript.
