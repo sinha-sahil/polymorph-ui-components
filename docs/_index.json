@@ -5,7 +5,7 @@
   },
   {
     "name": "Avatar",
-    "description": "A circular user avatar that displays an image (via the Img component with fallback support) or text initials derived from `name`. Supports small/medium/large sizes and configurable border and colors via CSS variables. Becomes a button when `onclick` is provided."
+    "description": "A circular user avatar that displays an image (via the Img component with fallback support) or text initials derived from `name` (or given via `initials`). Supports small/medium/large sizes and configurable border and colors via CSS variables. Becomes a button when `onclick` is provided; without `onclick`, `alt=\"\"` makes it decorative (`aria-hidden`)."
   },
   {
     "name": "Badge",

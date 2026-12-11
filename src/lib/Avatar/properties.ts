@@ -11,6 +11,7 @@ export type MandatoryAvatarProperties = {
 export type OptionalAvatarProperties = {
   src?: string;
   name?: string;
+  initials?: string;
   size?: AvatarSize;
   testId?: string;
   classes?: string;

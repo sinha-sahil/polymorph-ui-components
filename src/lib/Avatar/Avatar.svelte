@@ -2,13 +2,22 @@
   import type { AvatarProperties } from './properties';
   import Img from '../Img/Img.svelte';
 
-  let { src, alt, name, size = 'medium', testId, onclick, classes }: AvatarProperties = $props();
+  let {
+    src,
+    alt,
+    name,
+    initials,
+    size = 'medium',
+    testId,
+    onclick,
+    classes
+  }: AvatarProperties = $props();
 
   let imageError = $state(false);
 
   let showImage = $derived(typeof src === 'string' && src.length > 0 && !imageError);
 
-  let initials = $derived.by(() => {
+  let nameInitials = $derived.by(() => {
     if (typeof name !== 'string' || name.trim().length === 0) {
       return '';
     }
@@ -26,6 +35,12 @@
     return (first + last).toUpperCase();
   });
 
+  let shownInitials = $derived(
+    typeof initials === 'string' && initials.trim().length > 0 ? initials : nameInitials
+  );
+
+  let decorative = $derived(alt === '');
+
   function handleImageError(): void {
     imageError = true;
   }
@@ -37,7 +52,7 @@
       <Img {src} {alt} onerror={handleImageError} />
     </span>
   {:else}
-    <span class="avatar-initials">{initials}</span>
+    <span class="avatar-initials">{shownInitials}</span>
   {/if}
 {/snippet}
 
@@ -51,6 +66,10 @@
   >
     {@render content()}
   </button>
+{:else if decorative}
+  <div class="avatar avatar-{size} {classes ?? ''}" aria-hidden="true" data-pw={testId}>
+    {@render content()}
+  </div>
 {:else}
   <div class="avatar avatar-{size} {classes ?? ''}" role="img" aria-label={alt} data-pw={testId}>
     {@render content()}
