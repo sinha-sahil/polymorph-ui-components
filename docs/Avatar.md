@@ -14,15 +14,26 @@ A circular avatar component that displays a user's profile image or falls back t
 
 <!-- Initials fallback (no src provided) -->
 <Avatar alt="Jane Doe" name="Jane Doe" size="large" />
+
+<!-- Your own initials, shown as given instead of the ones worked out from name -->
+<Avatar alt="Ana" name="Ana" initials="AN" />
+<Avatar alt="Unknown user" name="" initials="?" />
+
+<!-- Decorative: the name is already shown next to it, so alt is empty -->
+<span>
+  <Avatar alt="" name="Maria Ionescu" size="small" />
+  Maria Ionescu
+</span>
 ```
 
 ## Props
 
 | Prop    | Type         | Required | Default    | Description                                                                                                                                                                                                                |
 | ------- | ------------ | -------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| alt     | `string`     | Yes      | `-`        | Alt text for the avatar image. Used for accessibility.                                                                                                                                                                     |
+| alt     | `string`     | Yes      | `-`        | Alt text for the avatar image. Used for accessibility. Pass `''` (empty string) when the avatar is decorative, e.g. the name is already shown next to it: the avatar then gets `aria-hidden="true"` and no role or label, like `<img alt="">`. A clickable avatar (with `onclick`) needs a non-empty `alt`, because it becomes the button's label. |
 | src     | `string`     | No       | `-`        | URL of the avatar image. When omitted or when the image fails to load, initials derived from `name` are displayed instead.                                                                                                 |
 | name    | `string`     | No       | `-`        | Full name used to generate initials for the fallback display. Initials are formed from the first letter of the first word and the first letter of the last word.                                                           |
+| initials | `string`     | No       | `-`        | Text shown instead of the initials worked out from `name`, used exactly as given. Use it when your app has its own rule, e.g. `'AN'` for "Ana" or `'?'` for an empty name. When missing, empty or only spaces, the initials come from `name` as before. |
 | size    | `AvatarSize` | No       | `'medium'` | Controls the avatar dimensions. One of `'small'`, `'medium'`, or `'large'`. Actual pixel sizes are controlled via CSS variables.                                                                                           |
 | testId  | `string`     | No       | `-`        | Value applied to the `data-pw` attribute for Playwright test selectors.                                                                                                                                                    |
 | classes | `string`     | No       | `-`        | CSS class string applied to the component's top-level element. Useful for theming — define classes with CSS variable overrides (e.g., `.btn-primary { --button-color: #0070f3; }`) and pass them to create variant styles. |

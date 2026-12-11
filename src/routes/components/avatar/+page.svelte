@@ -13,3 +13,21 @@
   <Avatar alt="Alice Wonderland" name="Alice Wonderland" size="large" />
   <Avatar alt="Bob" name="Bob" size="medium" />
 </div>
+
+<h3>Custom initials and decorative</h3>
+<div class="demo-row">
+  <Avatar alt="Ana" name="Ana" initials="AN" />
+  <Avatar alt="Unknown user" name="" initials="?" />
+  <span class="named-avatar">
+    <Avatar alt="" name="Maria Ionescu" size="small" />
+    <span>Maria Ionescu</span>
+  </span>
+</div>
+
+<style>
+  .named-avatar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+</style>
