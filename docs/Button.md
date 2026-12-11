@@ -1,6 +1,6 @@
 # Button
 
-An action button that supports two loader modes: a circular spinner overlay or a horizontal progress bar that fills over time. The button text supports HTML content. When `showLoader` is true with `loaderType='ProgressBar'`, clicking the button triggers a progress bar animation and prevents further clicks until complete. Includes icon and children snippet support for rendering custom content.
+An action button that supports two loader modes: a circular spinner overlay or a horizontal progress bar that fills over time. The button text supports HTML content. When `showLoader` is true with `loaderType='ProgressBar'`, clicking the button triggers a progress bar animation and prevents further clicks until complete. Includes icon and children snippet support for rendering custom content. Pass `href` to render it as a link.
 
 ## Usage
 
@@ -32,6 +32,16 @@ An action button that supports two loader modes: a circular spinner overlay or a
 </Button>
 ```
 
+### As a Link
+
+Pass `href` to render a link that looks like the button. A disabled link has no `href` and ignores clicks.
+
+```svelte
+<Button text="Docs" href="/docs" />
+<Button text="Pricing" href="/pricing" classes="btn-secondary" />
+<Button text="Coming soon" href="/beta" disabled />
+```
+
 ## Props
 
 | Prop            | Type                              | Required | Default    | Description                                                                                                                                                                                                                |
@@ -42,7 +52,8 @@ An action button that supports two loader modes: a circular spinner overlay or a
 | showProgressBar | `boolean`                         | No       | `false`    | Bindable. When true, a horizontal progress bar overlay animates across the button. Set automatically when `showLoader=true` and `loaderType='ProgressBar'` after first click.                                              |
 | showLoader      | `boolean`                         | No       | `false`    | Whether to show a loading indicator. Combined with `loaderType` to determine the visual style.                                                                                                                             |
 | loaderType      | `'Circular' \| 'ProgressBar'`     | No       | `-`        | The type of loader to display when `showLoader` is true. `'Circular'` shows a spinning ring inside the button; `'ProgressBar'` shows a horizontal fill animation across the button.                                        |
-| type            | `'submit' \| 'reset' \| 'button'` | No       | `'button'` | The HTML button `type` attribute.                                                                                                                                                                                          |
+| type            | `'submit' \| 'reset' \| 'button'` | No       | `'button'` | The HTML button `type` attribute. Not applied to a link.                                                                                                                                                                   |
+| href            | `string`                          | No       | `-`        | Renders a link with the same look instead of a button. |
 | testId          | `string`                          | No       | `-`        | Value for the `data-pw` attribute, used for end-to-end testing selectors.                                                                                                                                                  |
 | ariaLabel       | `string`                          | No       | `-`        | Accessible label for the button. Used when the button has only an icon and no visible text.                                                                                                                                |
 | ariaExpanded    | `boolean`                         | No       | `-`        | Sets `aria-expanded` on the button element. Use when the button controls an expandable region (dropdown, accordion, etc.).                                                                                                 |
@@ -65,13 +76,13 @@ Exported methods that can be called via `bind:this` on the component instance.
 
 | Method           | Signature                        | Description                                                                                                                   |
 | ---------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `getButtonRef()` | `() => HTMLButtonElement \| null` | Returns a reference to the underlying native `<button>` element. Use for custom focus management (e.g., focus traps) without querying the DOM. |
+| `getButtonRef()` | `() => HTMLButtonElement \| null` | Returns a reference to the underlying native `<button>` element. Use for custom focus management (e.g., focus traps) without querying the DOM. Returns `null` for a link. |
 
 ## Events
 
 | Event   | Type                             | Description                                                                                                                     |
 | ------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| onclick | `(event: MouseEvent) => void`    | Fires when the button is clicked. Does NOT fire when `showProgressBar` is active (clicks are silently ignored during progress). |
+| onclick | `(event: MouseEvent) => void`    | Fires when the button is clicked. Does NOT fire when `showProgressBar` is active (clicks are silently ignored during progress), or on a disabled link. |
 | onkeyup | `(event: KeyboardEvent) => void` | Fires when a key is released while the button has focus. Defaults to a no-op `() => {}` (always fires, unlike other events which default to undefined). |
 
 ## CSS Variables
@@ -152,6 +163,9 @@ Tag: `<pui-button>`
 <pui-button text="Download">
   <svg slot="icon">...</svg>
 </pui-button>
+
+<!-- As a link -->
+<pui-button text="Docs" href="/docs"></pui-button>
 
 <!-- With custom content -->
 <pui-button>

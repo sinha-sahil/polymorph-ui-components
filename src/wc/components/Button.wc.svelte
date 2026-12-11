@@ -16,6 +16,7 @@
       ariaSelected: { type: 'Boolean', attribute: 'aria-selected' },
       role: { type: 'String', reflect: true },
       classes: { type: 'String' },
+      href: { type: 'String', reflect: true },
       onclick: { type: 'Object' },
       onkeyup: { type: 'Object' }
     }

@@ -19,7 +19,8 @@
     showProgressBar = $bindable(false),
     icon,
     children,
-    classes
+    classes,
+    href
   }: ButtonProperties = $props();
 
   export function getButtonRef(): HTMLButtonElement | null {
@@ -30,6 +31,8 @@
 
   let isDisabled = $derived(!enable || disabled || showLoader);
 
+  let isLink = $derived(typeof href === 'string' && href.length > 0);
+
   function handleButtonClick(event: MouseEvent): void {
     if (showProgressBar) {
       return;
@@ -39,39 +42,69 @@
       showProgressBar = true;
     }
   }
+
+  function handleLinkClick(event: MouseEvent): void {
+    if (isDisabled || showProgressBar) {
+      event.preventDefault();
+      return;
+    }
+    handleButtonClick(event);
+  }
 </script>
+
+{#snippet content()}
+  {#if showLoader && loaderType === 'Circular'}
+    <div class="button-loader"><Loader /></div>
+  {/if}
+  {#if typeof icon === 'function'}
+    <div class="button-icon">{@render icon()}</div>
+  {/if}
+  {#if typeof text === 'string' && text.length > 0}
+    <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+    <div class="button-text">{@html text}</div>
+  {/if}
+  {#if typeof children === 'function'}
+    {@render children()}
+  {/if}
+{/snippet}
 
 <div class="button-container {classes ?? ''}">
   {#if showProgressBar}
     <div class="button-progress-bar"></div>
   {/if}
-  <button
-    bind:this={buttonElement}
-    class:disabled={isDisabled}
-    onclick={handleButtonClick}
-    {onkeyup}
-    disabled={isDisabled}
-    {type}
-    data-pw={testId}
-    aria-label={ariaLabel}
-    aria-expanded={ariaExpanded}
-    aria-selected={ariaSelected}
-    {role}
-  >
-    {#if showLoader && loaderType === 'Circular'}
-      <div class="button-loader"><Loader /></div>
-    {/if}
-    {#if typeof icon === 'function'}
-      <div class="button-icon">{@render icon()}</div>
-    {/if}
-    {#if typeof text === 'string' && text.length > 0}
-      <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-      <div class="button-text">{@html text}</div>
-    {/if}
-    {#if typeof children === 'function'}
-      {@render children()}
-    {/if}
-  </button>
+  {#if isLink}
+    <a
+      class="button-link"
+      class:disabled={isDisabled}
+      href={isDisabled ? null : href}
+      onclick={handleLinkClick}
+      {onkeyup}
+      data-pw={testId}
+      aria-disabled={isDisabled ? true : null}
+      aria-label={ariaLabel}
+      aria-expanded={ariaExpanded}
+      aria-selected={ariaSelected}
+      role={role ?? (isDisabled ? 'link' : null)}
+    >
+      {@render content()}
+    </a>
+  {:else}
+    <button
+      bind:this={buttonElement}
+      class:disabled={isDisabled}
+      onclick={handleButtonClick}
+      {onkeyup}
+      disabled={isDisabled}
+      {type}
+      data-pw={testId}
+      aria-label={ariaLabel}
+      aria-expanded={ariaExpanded}
+      aria-selected={ariaSelected}
+      {role}
+    >
+      {@render content()}
+    </button>
+  {/if}
 </div>
 
 <style>
@@ -79,7 +112,8 @@
     position: relative;
     width: var(--button-width, fit-content);
   }
-  button {
+  button,
+  .button-link {
     max-height: var(--button-max-height);
     max-width: var(--button-max-width);
     font-family: var(--button-font-family);
@@ -107,6 +141,17 @@
     transition: var(--button-transition, none);
   }
 
+  .button-link {
+    box-sizing: border-box;
+    font-style: normal;
+    letter-spacing: normal;
+    word-spacing: normal;
+    text-transform: none;
+    text-indent: 0;
+    text-shadow: none;
+    text-align: center;
+  }
+
   .disabled {
     cursor: var(--button-disabled-cursor, not-allowed);
     opacity: var(--button-disabled-opacity, 0.4);
@@ -132,7 +177,8 @@
     display: var(--button-text-display);
   }
 
-  button:hover:not(:disabled) {
+  button:hover:not(:disabled),
+  .button-link:hover:not(.disabled) {
     background: var(--button-hover-color, var(--button-color, #18181b));
     color: var(--button-hover-text-color, var(--button-text-color, #ffffff));
     border: var(--button-hover-border, var(--button-border, none));
@@ -140,7 +186,8 @@
     opacity: var(--button-hover-opacity, var(--button-opacity, 1));
   }
 
-  button:active:not(:disabled) {
+  button:active:not(:disabled),
+  .button-link:active:not(.disabled) {
     transform: var(--button-active-transform);
   }
 
