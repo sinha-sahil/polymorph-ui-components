@@ -21,6 +21,7 @@
     max,
     actionInput = false,
     useTextArea = false,
+    icon,
     autoComplete = 'on',
     name = '',
     id,
@@ -197,6 +198,38 @@
   }
 </script>
 
+{#snippet inputField()}
+  <input
+    type={dataType}
+    {value}
+    {placeholder}
+    autocomplete={autoComplete}
+    {name}
+    id={inputId}
+    {role}
+    aria-label={ariaLabel}
+    aria-expanded={ariaExpanded}
+    aria-autocomplete={ariaAutocomplete}
+    aria-controls={ariaControls}
+    aria-activedescendant={ariaActivedescendant}
+    {onfocus}
+    onfocusout={_onFocusOut}
+    oninput={handleOnInput}
+    onpaste={handleOnPaste}
+    {onclick}
+    {onkeydown}
+    data-pw={testId}
+    class:action-input={actionInput}
+    class:input-with-icon={typeof icon === 'function'}
+    disabled={disable}
+    bind:this={inputElement}
+    maxlength={dataType === 'tel' ? null : maxLength}
+    minlength={minLength}
+    {min}
+    {max}
+  />
+{/snippet}
+
 <div class="input-container {classes ?? ''}" class:input-error={showErrorMessage && !actionInput}>
   {#if typeof label === 'string' && label !== '' && !actionInput}
     <label class="label" for={inputId}>
@@ -231,35 +264,13 @@
       maxlength={dataType === 'tel' ? null : maxLength}
       minlength={minLength}
     />
+  {:else if typeof icon === 'function'}
+    <div class="input-field" class:input-field-action={actionInput}>
+      <span class="input-icon" aria-hidden="true">{@render icon()}</span>
+      {@render inputField()}
+    </div>
   {:else}
-    <input
-      type={dataType}
-      {value}
-      {placeholder}
-      autocomplete={autoComplete}
-      {name}
-      id={inputId}
-      {role}
-      aria-label={ariaLabel}
-      aria-expanded={ariaExpanded}
-      aria-autocomplete={ariaAutocomplete}
-      aria-controls={ariaControls}
-      aria-activedescendant={ariaActivedescendant}
-      {onfocus}
-      onfocusout={_onFocusOut}
-      oninput={handleOnInput}
-      onpaste={handleOnPaste}
-      {onclick}
-      {onkeydown}
-      data-pw={testId}
-      class:action-input={actionInput}
-      disabled={disable}
-      bind:this={inputElement}
-      maxlength={dataType === 'tel' ? null : maxLength}
-      minlength={minLength}
-      {min}
-      {max}
-    />
+    {@render inputField()}
   {/if}
 
   {#if onErrorMessage !== '' && showErrorMessage && !actionInput}
@@ -318,6 +329,31 @@
     border-radius: var(--input-radius, 6px 0px 0px 6px);
     box-shadow: var(--input-box-shadow, none);
     margin-bottom: 0;
+  }
+
+  .input-field {
+    display: grid;
+  }
+
+  .input-icon {
+    grid-area: 1 / 1;
+    z-index: 1;
+    display: flex;
+    align-self: center;
+    justify-self: start;
+    margin: var(--input-margin, 0px 0px 12px 0px);
+    padding-left: var(--input-icon-left, 12px);
+    color: var(--input-icon-color, var(--input-placeholder-color, #a1a1aa));
+    pointer-events: none;
+  }
+
+  .input-field-action .input-icon {
+    margin-bottom: 0;
+  }
+
+  input.input-with-icon {
+    grid-area: 1 / 1;
+    padding-left: var(--input-icon-padding, 36px);
   }
 
   .input-container {

@@ -12,6 +12,38 @@ A text input field with built-in validation for email, phone (tel), password, an
 <Input value={'...'} />
 ```
 
+### With an Icon
+
+Pass an `icon` snippet to draw an icon at the start of the field. A textarea ignores it.
+
+```svelte
+<script>
+  import { Icon, Input } from 'polymorph-ui-components';
+  import searchSvg from './search.svg?raw';
+
+  let query = $state('');
+</script>
+
+<div class="search">
+  <Input bind:value={query} dataType="text" placeholder="Search" ariaLabel="Search">
+    {#snippet icon()}
+      <Icon svg={searchSvg} />
+    {/snippet}
+  </Input>
+</div>
+
+<style>
+  .search {
+    --input-container-width: 100%;
+    --input-width: 100%;
+    --icon-width: 16px;
+    --icon-height: 16px;
+    --icon-padding: 0;
+    --icon-container-padding: 0;
+  }
+</style>
+```
+
 ## Props
 
 | Prop                 | Type                                                                   | Required | Default  | Description                                                                                                                                                                                                               |
@@ -33,6 +65,7 @@ A text input field with built-in validation for email, phone (tel), password, an
 | max                  | `number`                                                               | No       | `-`      | Maximum value for numeric inputs (HTML max attribute). Only applies to `<input>`, not `<textarea>`.                                                                                                                       |
 | actionInput          | `boolean`                                                              | No       | `false`  | When true, hides the label, error message, and info message, and adjusts border-radius/shadow for seamless integration inside InputButton.                                                                                |
 | useTextArea          | `boolean`                                                              | No       | `false`  | When true, renders a `<textarea>` instead of an `<input>`. Useful for multi-line text entry.                                                                                                                              |
+| icon                 | `Snippet`                                                              | No       | `-`      | Icon drawn at the start of the field. |
 | autoComplete         | `HTMLInputAttributes['autocomplete']`                                  | No       | `'on'`   | The HTML autocomplete attribute value. Controls browser autofill behavior. Accepts any string for non-standard values (e.g., `'off'`, `'new-password'`).                                                                  |
 | name                 | `string`                                                               | No       | `''`     | The HTML name attribute for the input. Used for form submission.                                                                                                                                                         |
 | id                   | `string`                                                               | No       | generated | The id of the input or textarea. The label is tied to it with `for`, so clicking the label focuses the field. Generated when omitted.                                                                                       |
@@ -111,6 +144,9 @@ Override these custom properties to theme the component.
 | `--input-info-msg-margin`       | `-`                                                    | margin           | Margin around the info message.                         |
 | `--input-info-msg-padding`      | `-`                                                    | padding          | Padding inside the info message.                        |
 | `--input-placeholder-color`     | `#a1a1aa`                                              | color            | Color of placeholder text.                              |
+| `--input-icon-color`           | `var(--input-placeholder-color, #a1a1aa)`              | color            | Color of the icon. |
+| `--input-icon-left`            | `12px`                                                 | padding-left     | Space from the field's left edge to the icon. |
+| `--input-icon-padding`         | `36px`                                                 | padding-left     | Left padding of the input when `icon` is set. |
 | `--input-error-border`          | `1px solid var(--input-error-msg-text-color, currentColor)` | border      | Border of the input when in error state.                |
 
 ## Accessibility
