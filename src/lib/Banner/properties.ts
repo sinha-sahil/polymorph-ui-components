@@ -1,14 +1,10 @@
 import type { Snippet } from 'svelte';
 
-export type BannerProperties = MandatoryBannerProperties &
-  OptionalBannerProperties &
-  BannerEventProperties;
-
-export type MandatoryBannerProperties = {
-  text: string;
-};
+export type BannerProperties = OptionalBannerProperties & BannerEventProperties;
 
 export type OptionalBannerProperties = {
+  text?: string;
+  children?: Snippet;
   icon?: Snippet;
   linkText?: string;
   dismissible?: boolean;

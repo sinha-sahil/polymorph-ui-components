@@ -6,6 +6,7 @@
 
   let {
     text,
+    children,
     icon,
     linkText,
     dismissible = false,
@@ -57,7 +58,11 @@
       </div>
     {/if}
     <div class="banner-text">
-      {text}
+      {#if typeof children === 'function'}
+        {@render children()}
+      {:else}
+        {text}
+      {/if}
       {#if typeof linkText === 'string' && linkText.length > 0}
         <span class="banner-link-text">{linkText}</span>
       {/if}
@@ -102,6 +107,8 @@
     font-weight: var(--banner-font-weight, 500);
     line-height: var(--banner-line-height, 1.3);
     border-bottom: var(--banner-border-bottom, none);
+    border-radius: var(--banner-border-radius, 0);
+    box-shadow: var(--banner-box-shadow, none);
     cursor: var(--banner-cursor, pointer);
     position: var(--banner-position, sticky);
     top: var(--banner-top, 0);
