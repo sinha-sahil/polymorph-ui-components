@@ -2,14 +2,31 @@
   import type { StepperProperties } from './properties';
   import Step from './Step.svelte';
 
-  let { steps, currentStepIndex, classes, testId, onhandlestepclick }: StepperProperties = $props();
+  let {
+    steps,
+    currentStepIndex,
+    classes,
+    testId,
+    ariaLabel,
+    waiting = false,
+    onhandlestepclick
+  }: StepperProperties = $props();
+
+  let interactive = $derived(typeof onhandlestepclick === 'function');
+  let labelled = $derived(typeof ariaLabel === 'string' && ariaLabel.length > 0);
 </script>
 
-<div class="container {classes ?? ''}" data-pw={testId}>
+<div
+  class="container {classes ?? ''}"
+  data-pw={testId}
+  role={labelled ? (interactive ? 'group' : 'img') : null}
+  aria-label={labelled ? ariaLabel : null}
+>
   {#each steps as currentStep, stepIndex (stepIndex)}
     <div
       class:active-step={currentStepIndex === stepIndex}
       class:completed-step={currentStepIndex > stepIndex}
+      class:waiting-step={waiting && currentStepIndex === stepIndex}
       class="step-container"
     >
       <Step
@@ -47,6 +64,13 @@
     --step-index-container-background-color: var(
       --step-index-container-active-background-color,
       currentColor
+    );
+  }
+
+  .waiting-step {
+    --step-index-container-background: var(
+      --step-index-container-waiting-background,
+      var(--step-index-container-active-background-color, currentColor)
     );
   }
 

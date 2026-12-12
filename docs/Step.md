@@ -1,6 +1,6 @@
 # Step
 
-An individual step within a Stepper. Displays either a numbered circle or an icon image, a text label, and a dashed separator line. When clicked, fires the `onclick` event with `{ selectedIndex }`. The separator is hidden for the last step via CSS `--step-separator-display: none`.
+An individual step within a Stepper. Displays either a numbered circle or an icon image, a text label, and a dashed separator line. With `onclick` the step is a button that fires it with `{ selectedIndex }`. The separator is hidden for the last step via CSS `--step-separator-display: none`.
 
 ## Usage
 
@@ -38,7 +38,8 @@ Override these custom properties to theme the component.
 | `--step-index-container-height`           | `30px`              | height           | Height of the step number circle.                                      |
 | `--step-index-container-width`            | `30px`              | width            | Width of the step number circle.                                       |
 | `--step-index-container-radius`           | `50%`               | border-radius    | Corner rounding of the step number circle.                             |
-| `--step-index-container-background-color` | `#798fa5cc`         | background-color | Background color of the step number circle.                            |
+| `--step-index-container-background-color` | `currentColor`      | background       | Background color of the step number circle.                            |
+| `--step-index-container-background`       | `var(--step-index-container-background-color, currentColor)` | background | Full background of the step circle. |
 | `--step-separator-display`                     | `block`             | display          | Display mode of the separator line (set 'none' to hide for last step). |
 | `--step-separator-height`                      | `1px`               | height           | Height (thickness) of the separator line.                              |
 | `--step-separator-width`                       | `50px`              | width            | Width of the separator line.                                           |

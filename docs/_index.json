@@ -245,11 +245,11 @@
   },
   {
     "name": "Step",
-    "description": "An individual step within a Stepper. Displays either a numbered circle or an icon image, a text label, and a dashed separator line. When clicked, fires the onclick event with the selected index."
+    "description": "An individual step within a Stepper. Displays either a numbered circle or an icon image, a text label, and a dashed separator line. With onclick it is a button that fires it with the selected index."
   },
   {
     "name": "Stepper",
-    "description": "A progress indicator showing numbered steps with completion and active states. Steps before currentStepIndex are completed (green), the active step is dark, and remaining steps are inactive (grey). Each step is clickable."
+    "description": "A progress indicator showing numbered steps with completion and active states. Steps before currentStepIndex are completed (green), the active step is dark, and remaining steps are inactive (grey). Steps are clickable when onhandlestepclick is given."
   },
   {
     "name": "Table",

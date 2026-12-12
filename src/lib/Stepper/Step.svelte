@@ -3,6 +3,8 @@
 
   let { stepIndex, label, icon, classes, onclick, onkeydown }: StepProperties = $props();
 
+  let interactive = $derived(typeof onclick === 'function');
+
   function handleStepClick() {
     onclick?.({ selectedIndex: stepIndex });
   }
@@ -16,13 +18,14 @@
   }
 </script>
 
+<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div
   class="step {classes ?? ''}"
-  onclick={handleStepClick}
-  onkeydown={handleKeydown}
-  role="button"
-  tabindex="0"
-  aria-label={label}
+  onclick={interactive ? handleStepClick : null}
+  onkeydown={interactive ? handleKeydown : null}
+  role={interactive ? 'button' : null}
+  tabindex={interactive ? 0 : null}
+  aria-label={interactive ? label : null}
 >
   {#if typeof icon === 'string' && icon.length > 0}
     <div class="step-icon-container">
@@ -55,7 +58,10 @@
     height: var(--step-index-container-height, 30px);
     width: var(--step-index-container-width, 30px);
     border-radius: var(--step-index-container-radius, 50%);
-    background-color: var(--step-index-container-background-color, currentColor);
+    background: var(
+      --step-index-container-background,
+      var(--step-index-container-background-color, currentColor)
+    );
   }
 
   .separator {
