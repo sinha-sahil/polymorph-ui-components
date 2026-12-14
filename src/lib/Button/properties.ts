@@ -20,6 +20,7 @@ export type OptionalButtonProperties = {
   role?: string;
   disabled?: boolean;
   classes?: string;
+  href?: string;
 };
 
 export type ButtonEventProperties = {
