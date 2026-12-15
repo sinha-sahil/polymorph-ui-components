@@ -11,6 +11,7 @@ export type OptionalPillProperties = {
   dismissLabel?: string;
   disabled?: boolean;
   testId?: string;
+  icon?: Snippet;
   dismissIcon?: Snippet;
   classes?: string;
 };
