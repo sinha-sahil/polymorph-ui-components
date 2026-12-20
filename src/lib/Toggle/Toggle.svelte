@@ -1,7 +1,14 @@
 <script lang="ts">
   import type { ToggleProperties } from './properties';
 
-  let { checked = false, text = '', testId, classes, onclick }: ToggleProperties = $props();
+  let {
+    checked = false,
+    text = '',
+    hideLabel = false,
+    testId,
+    classes,
+    onclick
+  }: ToggleProperties = $props();
 
   function handleCheckboxClick(e: MouseEvent): void {
     if (e.target instanceof HTMLInputElement && typeof e.target.checked === 'boolean') {
@@ -12,7 +19,7 @@
 </script>
 
 <label class="container {classes ?? ''}" data-pw={testId}>
-  <span class="text" hidden={text.length === 0}>{text}</span>
+  <span class="text" class:visually-hidden={hideLabel} hidden={text.length === 0}>{text}</span>
   <span class="switch">
     <input class="input-checkbox" type="checkbox" {checked} onclick={handleCheckboxClick} />
     <span class="slider round"></span>
@@ -34,6 +41,19 @@
     color: var(--toggle-text-color, inherit);
     margin: var(--toggle-text-margin, 0px 8px 0px 0px);
     order: var(--toggle-text-order, 0);
+  }
+
+  .text.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
   }
 
   .switch {
@@ -86,9 +106,15 @@
   }
 
   .input-checkbox:checked + .slider:before {
-    -webkit-transform: translateX(19px);
-    -ms-transform: translateX(19px);
-    transform: translateX(19px);
+    transform: translateX(
+      var(
+        --toggle-ball-travel,
+        calc(
+          var(--toggle-switch-width, 46px) - var(--toggle-ball-width, 23px) - 2 *
+            var(--toggle-slider-before-left, 2px)
+        )
+      )
+    );
   }
 
   .slider.round {

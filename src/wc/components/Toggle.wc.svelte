@@ -5,6 +5,7 @@
     props: {
       checked: { type: 'Boolean', reflect: true },
       text: { type: 'String', reflect: true },
+      hideLabel: { type: 'Boolean', attribute: 'hide-label' },
       testId: { type: 'String', attribute: 'test-id' },
       classes: { type: 'String' },
       onclick: { type: 'Object' }
