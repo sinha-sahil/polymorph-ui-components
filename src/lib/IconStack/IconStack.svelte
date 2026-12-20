@@ -29,6 +29,7 @@
     height: var(--icon-stack-icon-height, 36px);
     background: var(--icon-stack-icon-bg, white);
     border-radius: var(--icon-stack-icon-radius, 50%);
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- public default; the overlap is the documented API */
     margin: var(--icon-stack-icon-margin, 0px 0px 0px -14px);
     align-items: var(--icon-stack-icon-align-items, center);
     border: var(--icon-stack-icon-border, 1px solid currentColor);

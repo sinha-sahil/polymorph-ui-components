@@ -446,3 +446,20 @@ Because `{@html}` content and snippet content are not scoped by Svelte, size ico
 ```
 
 In the web-component wrapper, declare icon props as `{ type: 'Object' }` (snippets are not attribute-serializable); custom-element consumers fall back to the built-in asset defaults.
+
+---
+
+## 11. No Negative Margins
+
+Do not use negative values for `margin` or any `margin-*` property, including inside `calc()` and `var()` fallbacks. Use `gap`, padding, positioning or `transform` instead. `npm run lint` enforces this with stylelint's `declaration-property-value-disallowed-list` (see `stylelint.config.js`).
+
+```css
+/* Bad */
+margin: -1px;
+margin-left: calc(-1 * var(--gap));
+
+/* Good */
+margin: 0;
+```
+
+Two existing declarations are exempt with a `stylelint-disable-next-line` comment that gives the reason: the `--icon-stack-icon-margin` default in `IconStack` (public API) and the border merge in `ColorPicker`.
