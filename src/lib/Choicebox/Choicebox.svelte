@@ -100,6 +100,17 @@
     background: var(--choicebox-selected-background, var(--choicebox-background, #ffffff));
   }
 
+  .choicebox.selected:not(.disabled):hover {
+    border-color: var(
+      --choicebox-selected-hover-border-color,
+      var(--choicebox-selected-border-color, currentColor)
+    );
+    background: var(
+      --choicebox-selected-hover-background,
+      var(--choicebox-selected-background, var(--choicebox-background, #ffffff))
+    );
+  }
+
   .choicebox.disabled {
     opacity: var(--choicebox-disabled-opacity, 0.4);
     cursor: var(--choicebox-disabled-cursor, not-allowed);

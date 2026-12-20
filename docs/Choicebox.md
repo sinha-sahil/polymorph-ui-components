@@ -59,6 +59,8 @@ Override these custom properties to theme the component.
 | `--choicebox-hover-background`      | `var(--choicebox-background, #ffffff)` | background     | Background color of the choicebox on hover.                                          |
 | `--choicebox-selected-border-color` | `currentColor`                         | border-color   | Border color when the choicebox is selected.                                         |
 | `--choicebox-selected-background`   | `var(--choicebox-background, #ffffff)` | background     | Background color when the choicebox is selected.                                     |
+| `--choicebox-selected-hover-border-color` | `var(--choicebox-selected-border-color, currentColor)` | border-color | Border color of a selected choicebox on hover. Selected styles win over hover styles unless this is set. |
+| `--choicebox-selected-hover-background`   | `var(--choicebox-selected-background)` | background     | Background color of a selected choicebox on hover. Falls back to the selected background. |
 | `--choicebox-disabled-opacity`      | `0.4`                                  | opacity        | Opacity of the entire choicebox when disabled.                                       |
 | `--choicebox-disabled-cursor`       | `not-allowed`                          | cursor         | Cursor when hovering a disabled choicebox.                                           |
 
