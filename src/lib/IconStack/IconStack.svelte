@@ -6,7 +6,11 @@
 
 <div class="stack-container {classes ?? ''}" data-pw={testId}>
   {#each icons as icon, i (i)}
-    <div class="stack-icon" style:z-index={icons.length - i}>
+    <div
+      class="stack-icon"
+      style:z-index={icons.length - i}
+      style:grid-column="{2 * i + 1} / span 3"
+    >
       {#if icon.type === 'image'}
         <img src={icon.content} alt="icon" />
       {:else}
@@ -20,17 +24,21 @@
 
 <style>
   .stack-container {
-    display: flex;
+    display: grid;
+    grid-auto-columns: var(--icon-stack-overlap, 14px) max-content;
+    justify-content: start;
+    position: relative;
+    left: calc(-1 * var(--icon-stack-overlap, 14px));
     margin: var(--icon-stack-container-margin, 0px);
   }
   .stack-icon {
+    grid-row: 1;
     display: flex;
     width: var(--icon-stack-icon-width, 36px);
     height: var(--icon-stack-icon-height, 36px);
     background: var(--icon-stack-icon-bg, white);
     border-radius: var(--icon-stack-icon-radius, 50%);
-    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- public default; the overlap is the documented API */
-    margin: var(--icon-stack-icon-margin, 0px 0px 0px -14px);
+    margin: var(--icon-stack-icon-margin, 0px);
     align-items: var(--icon-stack-icon-align-items, center);
     border: var(--icon-stack-icon-border, 1px solid currentColor);
     justify-content: var(--icon-stack-icon-justify-content, center);

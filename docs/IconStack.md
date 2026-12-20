@@ -1,6 +1,6 @@
 # IconStack
 
-A horizontal stack of circular icons/avatars with negative margin layering (each icon overlaps the previous one). Each item can be either an `image` (renders an `<img>`) or `text` (renders a text span). Icons are z-indexed so the first icon appears on top. Commonly used for showing multiple user avatars or bank icons in a compact space.
+A horizontal stack of circular icons/avatars where each icon overlaps the previous one by `--icon-stack-overlap`. Each item can be either an `image` (renders an `<img>`) or `text` (renders a text span). Icons are z-indexed so the first icon appears on top. Commonly used for showing multiple user avatars or bank icons in a compact space.
 
 ## Usage
 
@@ -11,6 +11,18 @@ A horizontal stack of circular icons/avatars with negative margin layering (each
 
 <IconStack />
 ```
+
+### Overlap
+
+Set `--icon-stack-overlap` to change how much each icon covers the previous one. Keep it at or below half an icon's width.
+
+```svelte
+<IconStack icons={people} --icon-stack-overlap="8px" />
+```
+
+The stack is shifted left by one overlap, so the first icon starts `--icon-stack-overlap` before the stack's own box, as it did when the overlap was a negative margin.
+
+> **Breaking:** up to 0.15.0 the overlap came from a `-14px` left margin in the `--icon-stack-icon-margin` default. That default is now `0px` and the overlap has its own variable. If you set `--icon-stack-icon-margin` to change the overlap, set `--icon-stack-overlap` to the positive amount instead (for example `0 0 0 -8px` becomes `--icon-stack-overlap: 8px`).
 
 ## Props
 
@@ -31,7 +43,8 @@ Override these custom properties to theme the component.
 | `--icon-stack-icon-height`              | `36px`                | height          | Height of each icon circle.                             |
 | `--icon-stack-icon-bg`                  | `white`               | background      | Background color of each icon circle.                   |
 | `--icon-stack-icon-radius`              | `50%`                 | border-radius   | Corner rounding of each icon (50% for circle).          |
-| `--icon-stack-icon-margin`              | `0px 0px 0px -14px`   | margin          | Margin of each icon (negative left for overlap effect). |
+| `--icon-stack-overlap`                  | `14px`                | grid-auto-columns, left | How much each icon overlaps the previous one. At most half an icon's width. |
+| `--icon-stack-icon-margin`              | `0px`                 | margin          | Margin of each icon. No longer sets the overlap; use `--icon-stack-overlap`. |
 | `--icon-stack-icon-align-items`         | `center`              | align-items     | Vertical alignment of content inside each icon.         |
 | `--icon-stack-icon-border`              | `1px solid currentColor` | border          | Border of each icon circle.                             |
 | `--icon-stack-icon-justify-content`     | `center`              | justify-content | Horizontal alignment of content inside each icon.       |

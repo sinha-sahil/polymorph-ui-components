@@ -462,4 +462,4 @@ margin-left: calc(-1 * var(--gap));
 margin: 0;
 ```
 
-Two existing declarations are exempt with a `stylelint-disable-next-line` comment that gives the reason: the `--icon-stack-icon-margin` default in `IconStack` (public API) and the border merge in `ColorPicker`.
+The rule has no exceptions. To overlap elements, use a shared grid track (see `IconStack` and the `ColorPicker` trigger row) or relative positioning.
