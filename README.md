@@ -248,7 +248,7 @@ Now you can ask: _"Using the polymorph-ui MCP, theme the Select to match my bran
 
 | Component                          | Description                                                             |                               |
 | ---------------------------------- | ----------------------------------------------------------------------- | ----------------------------- |
-| **Table**                          | Sortable data table with sticky headers and per-cell scrolling.         | [docs](docs/Table.md)         |
+| **Table**                          | Data table with opt-in sorting, column options and sticky headers.      | [docs](docs/Table.md)         |
 | **ListItem**                       | Multi-section list row with images, labels, and accordion expansion.    | [docs](docs/ListItem.md)      |
 | **Avatar**                         | Circular avatar with image fallback or derived initials.                | [docs](docs/Avatar.md)        |
 | **Badge**                          | Icon with a numeric/text badge overlay.                                 | [docs](docs/Badge.md)         |

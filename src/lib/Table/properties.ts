@@ -4,6 +4,16 @@ export type TableCellValue = string | number | boolean | null | Record<string, u
 
 export type SortDirection = 'asc' | 'desc';
 
+export type TableColumnAlign = 'left' | 'center' | 'right';
+
+export type TableColumn = {
+  width?: string;
+  align?: TableColumnAlign;
+  hideBelow?: number;
+  sortable?: boolean;
+  classes?: string;
+};
+
 export type TableProperties = OptionalTableProperties & TableEventProperties;
 
 export type OptionalTableProperties = {
@@ -12,6 +22,7 @@ export type OptionalTableProperties = {
   tableData?: Array<TableCellValue[]>;
   sortable?: boolean;
   sortableColumns?: number[];
+  columns?: TableColumn[];
   stickyHeader?: boolean;
   isTableScrollable?: boolean;
   isContentScrollable?: boolean;

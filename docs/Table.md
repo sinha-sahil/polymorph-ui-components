@@ -1,6 +1,6 @@
 # Table
 
-A sortable data table with clean, modern defaults. Supports column sorting (ascending/descending) for string, number, and boolean values. Features sticky headers, custom cell rendering via Svelte 5 snippets, row click interaction, and customizable sort icons. Table data is an array of arrays (rows x columns).
+A data table with clean, modern defaults. Supports opt-in column sorting (ascending/descending) for string, number, and boolean values, per-column width, alignment and responsive hiding, sticky headers, custom cell rendering via Svelte 5 snippets, row click interaction, and customizable sort icons. Table data is an array of arrays (rows x columns).
 
 ## Usage
 
@@ -44,6 +44,22 @@ Use the `cell` snippet to render components (Pills, links, badges) inside cells 
 </Table>
 ```
 
+### Sorting
+
+Sorting is off by default. Turn it on for every column with `sortable`, or for some columns with `sortableColumns` or `columns[i].sortable`:
+
+```svelte
+<!-- All columns -->
+<Table sortable tableHeaders={['Name', 'Score']} tableData={data} />
+
+<!-- Only the first and third columns -->
+<Table sortableColumns={[0, 2]} tableHeaders={['Name', 'Team', 'Score']} tableData={data} />
+```
+
+When several are set, `columns[i].sortable` wins over `sortableColumns`, which wins over `sortable`.
+
+> **Breaking:** up to 0.15.0 `sortable` defaulted to `true`. Add `sortable` to tables that relied on sorting being on.
+
 ### Sticky Header
 
 Use `stickyHeader` to keep headers fixed while scrolling. Works with `isTableScrollable` (table's own scroll area) or a parent scroll container.
@@ -63,16 +79,35 @@ Use `stickyHeader` to keep headers fixed while scrolling. Works with `isTableScr
 Replace the default SVG chevron icons with custom snippets:
 
 ```svelte
-<Table tableHeaders={['Name', 'Score']} tableData={data}>
+<Table sortable tableHeaders={['Name', 'Score']} tableData={data}>
   {#snippet sortAscIcon()}<span>↑</span>{/snippet}
   {#snippet sortDescIcon()}<span>↓</span>{/snippet}
   {#snippet sortDefaultIcon()}<span>↕</span>{/snippet}
 </Table>
 ```
 
-### Per-Column Widths
+### Column Options
 
-Control individual column widths via CSS using the `classes` prop and `nth-child` selectors:
+Use `columns` to set width, alignment, sorting, a class, or a viewport width below which the column is hidden. Entries match `tableHeaders` by index; leave an entry as `{}` to keep the defaults for that column.
+
+```svelte
+<Table
+  tableHeaders={['Source', 'Region', 'Records', 'Last sync']}
+  columns={[
+    { width: '40%', sortable: true },
+    { hideBelow: 1100 },
+    { width: '120px', align: 'right', sortable: true },
+    { width: '140px', align: 'right', classes: 'col-last-sync' }
+  ]}
+  tableData={data}
+/>
+```
+
+- `width` and `align` are applied to the header cell and every data cell of the column. `align` also moves the header text and sort button.
+- `hideBelow` hides the column (header and cells) while the viewport is narrower than this many pixels.
+- `classes` is added to the column's `<th>` and `<td>` elements, for styling from a global stylesheet.
+
+You can still size columns from CSS with the `classes` prop and `nth-child` selectors:
 
 ```css
 /* app.css */
@@ -115,8 +150,9 @@ Show a placeholder when `tableData` is empty:
 | tableTitle          | `string \| null`                       | No       | `''`             | Optional title text displayed above the table.                                                                                                                         |
 | tableHeaders        | `string[]`                             | No       | `[]`             | Array of column header strings. Each header is clickable for sorting (when sortable).                                                                                  |
 | tableData           | `Array<TableCellValue[]>`              | No       | `[]`             | Array of row arrays. Each row is an array of cell values (string, number, or boolean). Columns correspond to tableHeaders by index.                                    |
-| sortable            | `boolean`                              | No       | `true`           | When false, disables sorting on all columns. Sort buttons are hidden.                                                                                                  |
-| sortableColumns     | `number[]`                             | No       | `-`              | Array of column indices that are sortable. When provided, only these columns show sort buttons. Other columns are non-sortable regardless of the `sortable` prop.      |
+| sortable            | `boolean`                              | No       | `false`          | When true, every column is sortable and shows a sort button. Overridden by `sortableColumns` and `columns[i].sortable`.                                               |
+| sortableColumns     | `number[]`                             | No       | `-`              | Column indices that are sortable. When provided, only these columns show sort buttons, whatever `sortable` is.                                                         |
+| columns             | `TableColumn[]`                        | No       | `[]`             | Per-column options, matched to `tableHeaders` by index: `width`, `align`, `hideBelow`, `sortable` and `classes`. See Column Options.                                   |
 | stickyHeader        | `boolean`                              | No       | `false`          | When true, the header row sticks to the top during scroll. Works with `isTableScrollable` or any parent scroll container. Offset via `--table-header-sticky-top`.      |
 | isTableScrollable   | `boolean`                              | No       | `false`          | When true, creates a bounded scroll area on the table container. Headers are automatically sticky. Use `--table-container-height` to set the scroll area height.       |
 | isContentScrollable | `boolean`                              | No       | `false`          | When true, individual cell content scrolls vertically if it overflows the fixed cell height.                                                                           |
@@ -186,6 +222,7 @@ Override these custom properties to theme the component.
 | `--table-header-text-transform` | `-`       | text-transform   | Text transform of header cells (e.g. `uppercase`, `capitalize`).                 |
 | `--table-header-color`          | `currentColor` | color            | Text color of header cells. Falls back to `--table-header-font-color`.           |
 | `--table-header-sticky-top`     | `0`       | top              | Top offset for sticky headers. Use when a fixed navbar is above the table.       |
+| `--table-header-shadow`         | `none`    | box-shadow       | Shadow of header cells, e.g. `0 1px 0 #e4e4e7` for a line under a sticky header. |
 
 ### Data Cells
 
@@ -227,6 +264,16 @@ Override these custom properties to theme the component.
 ```typescript
 type SortDirection = 'asc' | 'desc';
 
+type TableColumnAlign = 'left' | 'center' | 'right';
+
+type TableColumn = {
+  width?: string; // any CSS width, e.g. '120px' or '30%'
+  align?: TableColumnAlign; // text alignment of the header and cells
+  hideBelow?: number; // hide the column while the viewport is narrower than this (px)
+  sortable?: boolean; // overrides sortable and sortableColumns for this column
+  classes?: string; // added to the column's <th> and <td> elements
+};
+
 type TableCellValue = string | number | boolean | null | Record<string, unknown> | unknown[];
 ```
 
@@ -249,4 +296,4 @@ Tag: `<pui-table>`
 | `sort-desc-icon`    | `sortDescIcon`    | Custom descending sort icon.              |
 | `sort-default-icon` | `sortDefaultIcon` | Custom default (unsorted) sort icon.      |
 
-> **Note:** `tableHeaders`, `tableData`, and `sortableColumns` are arrays — set them via JavaScript properties. The `cell` snippet is parameterized and only available via JavaScript.
+> **Note:** `tableHeaders`, `tableData`, `sortableColumns` and `columns` are arrays — set them via JavaScript properties. The `cell` snippet is parameterized and only available via JavaScript.
