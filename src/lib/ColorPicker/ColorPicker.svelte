@@ -399,6 +399,7 @@
     --input-box-shadow: none;
     --input-width: 100%;
     --input-height: 38px;
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- merges the swatch and input borders; Input has no per-side border variable */
     margin-left: -1px;
   }
 
