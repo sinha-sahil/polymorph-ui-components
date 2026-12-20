@@ -89,8 +89,11 @@
     height: var(--toggle-ball-height, 23px);
     width: var(--toggle-ball-width, 23px);
     left: var(--toggle-slider-before-left, 2px);
-    bottom: var(--toggle-slider-before-bottom, 1px);
-    top: var(--toggle-slider-before-top, 1px);
+    bottom: var(--toggle-slider-before-bottom);
+    top: var(
+      --toggle-slider-before-top,
+      calc((var(--toggle-switch-height, 25px) - var(--toggle-ball-height, 23px)) / 2)
+    );
     background-color: var(--toggle-slider-before-background-color, #ffffff);
     box-shadow: var(--toggle-knob-shadow, 0 1px 2px rgba(0, 0, 0, 0.3));
     -webkit-transition: var(--toggle-slider-transition, 0.4s);
