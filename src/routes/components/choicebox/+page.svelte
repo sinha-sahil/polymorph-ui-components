@@ -5,6 +5,7 @@
   let checkA = $state(false);
   let checkB = $state(false);
   let checkC = $state(false);
+  let chip = $state(0);
 
   function selectRadio(index: number): void {
     radioSelection = index;
@@ -49,7 +50,26 @@
   </Choicebox>
 </div>
 
+<h3>Hover and selected colours</h3>
+<p class="choice-desc">Hovering a selected card keeps its selected colours.</p>
+<div class="demo-row themed-choices">
+  {#each ['All', 'Healthy', 'Failing'] as label, index (label)}
+    <Choicebox mode="radio" selected={chip === index} onclick={() => (chip = index)}>
+      <span class="choice-title">{label}</span>
+    </Choicebox>
+  {/each}
+</div>
+
 <style>
+  .themed-choices {
+    --choicebox-padding: 8px 14px;
+    --choicebox-border: 1px solid #e4e4e7;
+    --choicebox-hover-border-color: #a1a1aa;
+    --choicebox-hover-background: #f4f4f5;
+    --choicebox-selected-border-color: #2563eb;
+    --choicebox-selected-background: #eff6ff;
+  }
+
   :global(.indicator-first) {
     --choicebox-flex-direction: row-reverse;
     --choicebox-border: none;
