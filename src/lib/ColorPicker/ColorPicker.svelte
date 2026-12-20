@@ -328,9 +328,9 @@
   /* ── Trigger row ───────────────────────────────────────────── */
 
   .color-picker-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: max-content 1px 1fr;
     align-items: center;
-    gap: var(--color-picker-row-gap, 0px);
   }
 
   .color-picker-swatch-btn {
@@ -340,7 +340,8 @@
     --button-hover-color: var(--color-picker-swatch-btn-hover-background, transparent);
     --button-padding: var(--color-picker-swatch-padding, 5px);
     --button-width: fit-content;
-    flex-shrink: 0;
+    grid-row: 1;
+    grid-column: 1 / span 2;
   }
 
   .color-picker-swatch-btn.standalone {
@@ -376,8 +377,10 @@
   }
 
   .color-picker-input-wrap {
-    flex: 1;
+    grid-row: 1;
+    grid-column: 2 / span 2;
     min-width: 0;
+    margin-left: var(--color-picker-row-gap, 0px);
   }
 
   .color-picker-input-wrap :global(.color-picker-text-input) {
@@ -399,8 +402,6 @@
     --input-box-shadow: none;
     --input-width: 100%;
     --input-height: 38px;
-    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- merges the swatch and input borders; Input has no per-side border variable */
-    margin-left: -1px;
   }
 
   /* ── Popover ───────────────────────────────────────────────── */
