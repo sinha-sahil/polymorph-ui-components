@@ -22,7 +22,7 @@ Use `hideLabel` when the surrounding UI already says what the switch does. The t
 
 ### Custom Sizes
 
-The ball travels `--toggle-switch-width − --toggle-ball-width − 2 × --toggle-slider-before-left`, so resizing the track or ball keeps the ball inside the track. Set `--toggle-ball-travel` only when the track also has a border or custom insets.
+The ball travels `--toggle-switch-width − --toggle-ball-width − 2 × --toggle-slider-before-left` and sits `(--toggle-switch-height − --toggle-ball-height) / 2` from the top, so resizing the track or ball keeps the ball inside the track and centred. Set `--toggle-ball-travel` only when the track also has a border or custom insets.
 
 ```svelte
 <Toggle
@@ -79,8 +79,8 @@ Override these custom properties to theme the component.
 | `--toggle-ball-width`                     | `23px`            | width              | Width of the sliding ball/thumb.                             |
 | `--toggle-slider-before-left`             | `2px`             | left               | Left position of the ball when unchecked.                    |
 | `--toggle-ball-travel`                    | `calc(var(--toggle-switch-width) - var(--toggle-ball-width) - 2 * var(--toggle-slider-before-left))` (`19px` at default sizes) | transform | How far the ball moves when checked. Derived from the track and ball sizes; override when the track has a border or custom insets. |
-| `--toggle-slider-before-bottom`           | `1px`             | bottom             | Bottom position of the ball.                                 |
-| `--toggle-slider-before-top`              | `1px`             | top                | Top position of the ball.                                    |
+| `--toggle-slider-before-bottom`           | `-`               | bottom             | Bottom position of the ball. No default, kept for compatibility. `top` and `--toggle-ball-height` place the ball, so this has no effect. |
+| `--toggle-slider-before-top`              | `calc((var(--toggle-switch-height) - var(--toggle-ball-height)) / 2)` (`1px` at default sizes) | top | Top position of the ball. Derived so the ball is centred vertically at any track and ball height. |
 | `--toggle-slider-before-background-color` | `#ffffff`         | background-color   | Background color of the ball/thumb.                          |
 | `--toggle-slider-checked-color`                  | `#18181b`         | background-color   | Background color of the track when checked (on).             |
 | `--toggle-slider-focus-shadow`                   | `0 0 1px currentColor` | box-shadow    | Focus ring shadow shown when the switch is focused.          |

@@ -36,7 +36,7 @@
 <h3>Large</h3>
 <div
   class="demo-row"
-  style="--toggle-switch-width: 64px; --toggle-switch-height: 32px; --toggle-ball-height: 28px; --toggle-ball-width: 28px; --toggle-slider-before-top: 2px;"
+  style="--toggle-switch-width: 64px; --toggle-switch-height: 32px; --toggle-ball-height: 28px; --toggle-ball-width: 28px;"
 >
   <Toggle
     text="Large switch"
