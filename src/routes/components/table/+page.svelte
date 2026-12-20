@@ -38,6 +38,7 @@
 <h3>Basic</h3>
 <div class="demo-row" style="max-width: 600px;">
   <Table
+    sortable
     tableTitle="Users"
     tableHeaders={['Name', 'Email', 'Role']}
     tableData={[
@@ -101,6 +102,7 @@
   <Table
     tableHeaders={['Name', 'Department', 'Score', 'Status']}
     tableData={scrollableData}
+    sortable
     stickyHeader
     isTableScrollable
     --table-container-height="260px"
@@ -119,6 +121,7 @@
       ['Shanghai', 24870000, 6341],
       ['Mumbai', 12440000, 603]
     ]}
+    sortable
     --table-row-border="1px solid #f0f0f0"
     --table-header-background="#fafafa"
   >
@@ -126,6 +129,30 @@
     {#snippet sortDescIcon()}<span style="font-size: 12px;">↓</span>{/snippet}
     {#snippet sortDefaultIcon()}<span style="font-size: 12px; opacity: 0.3;">↕</span>{/snippet}
   </Table>
+</div>
+
+<!-- Column Options -->
+<h3>Column Options</h3>
+<p style="color: #64748b; font-size: 14px; margin: 0 0 8px 0;">
+  Per-column width, alignment and sorting. The Region column hides below 900px viewport width.
+</p>
+<div class="demo-row" style="max-width: 700px;">
+  <Table
+    tableHeaders={['Source', 'Region', 'Records', 'Last sync']}
+    columns={[
+      { width: '40%', sortable: true },
+      { hideBelow: 900 },
+      { width: '120px', align: 'right', sortable: true },
+      { width: '140px', align: 'right' }
+    ]}
+    tableData={[
+      ['Orders DB', 'ap-south-1', 182044, '2 min ago'],
+      ['Payments API', 'eu-west-1', 9120, '1 h ago'],
+      ['CRM export', 'us-east-1', 455, 'Yesterday']
+    ]}
+    --table-header-shadow="0 1px 0 #e4e4e7"
+    --table-header-background="#fafafa"
+  />
 </div>
 
 <!-- Empty State -->

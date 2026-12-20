@@ -253,7 +253,7 @@
   },
   {
     "name": "Table",
-    "description": "A sortable data table with clickable column headers for sort toggling (ascending/descending). Supports string, number, and boolean sorting. Enables vertical scrolling with sticky headers and per-cell content scrolling."
+    "description": "A data table with opt-in column sorting (ascending/descending) for string, number, and boolean values. Supports per-column width, alignment and responsive hiding, vertical scrolling with sticky headers, and per-cell content scrolling."
   },
   {
     "name": "Tabs",

@@ -1,5 +1,6 @@
 <script lang="ts">
-  import type { TableProperties, TableCellValue } from './properties';
+  import type { TableProperties, TableCellValue, TableColumnAlign } from './properties';
+  import { innerWidth } from 'svelte/reactivity/window';
   import Button from '../Button/Button.svelte';
   import chevronUpSvg from '$lib/assets/chevron-up.svg?raw';
   import chevronDownSvg from '$lib/assets/chevron-down.svg?raw';
@@ -9,8 +10,9 @@
     tableTitle = '',
     tableHeaders = [],
     tableData = [],
-    sortable = true,
+    sortable = false,
     sortableColumns,
+    columns = [],
     stickyHeader = false,
     isTableScrollable = false,
     isContentScrollable = false,
@@ -30,13 +32,35 @@
   let sortDirection = $state<'asc' | 'desc'>('asc');
 
   function isColumnSortable(colIndex: number): boolean {
-    if (!sortable) {
-      return false;
+    const columnSortable = columns.at(colIndex)?.sortable;
+    if (typeof columnSortable === 'boolean') {
+      return columnSortable;
     }
-    if (sortableColumns) {
+    if (Array.isArray(sortableColumns)) {
       return sortableColumns.includes(colIndex);
     }
-    return true;
+    return sortable;
+  }
+
+  function isColumnHidden(colIndex: number): boolean {
+    const hideBelow = columns.at(colIndex)?.hideBelow;
+    const viewportWidth = innerWidth.current;
+    return (
+      typeof hideBelow === 'number' &&
+      typeof viewportWidth === 'number' &&
+      viewportWidth < hideBelow
+    );
+  }
+
+  const justifyByAlign: Record<TableColumnAlign, string> = {
+    left: 'flex-start',
+    center: 'center',
+    right: 'flex-end'
+  };
+
+  function headerJustify(colIndex: number): string | null {
+    const align = columns.at(colIndex)?.align;
+    return typeof align === 'string' ? justifyByAlign[align] : null;
   }
 
   let sortedTableData = $derived.by(() => {
@@ -118,8 +142,14 @@
       <thead>
         <tr>
           {#each tableHeaders as header, colIndex (colIndex)}
-            <th class="table-header" class:table-header-sticky={isStickyHeader}>
-              <span class="table-header-content">
+            <th
+              class="table-header {columns.at(colIndex)?.classes ?? ''}"
+              class:table-header-sticky={isStickyHeader}
+              class:table-column-hidden={isColumnHidden(colIndex)}
+              style:width={columns.at(colIndex)?.width}
+              style:text-align={columns.at(colIndex)?.align}
+            >
+              <span class="table-header-content" style:justify-content={headerJustify(colIndex)}>
                 {header}
                 {#if isColumnSortable(colIndex)}
                   <div class="sort-button">
@@ -175,7 +205,12 @@
               tabindex={isRowClickable ? 0 : null}
             >
               {#each row as cellValue, colIndex (colIndex)}
-                <td class="table-content">
+                <td
+                  class="table-content {columns.at(colIndex)?.classes ?? ''}"
+                  class:table-column-hidden={isColumnHidden(colIndex)}
+                  style:width={columns.at(colIndex)?.width}
+                  style:text-align={columns.at(colIndex)?.align}
+                >
                   <div class={isContentScrollable ? 'scrollable-content' : ''}>
                     {#if typeof cell === 'function'}
                       {@render cell(cellValue, rowIndex, colIndex)}
@@ -245,6 +280,7 @@
     letter-spacing: var(--table-header-letter-spacing, 0.02em);
     text-transform: var(--table-header-text-transform);
     color: var(--table-header-color, var(--table-header-font-color, currentColor));
+    box-shadow: var(--table-header-shadow, none);
   }
 
   .table-header-content {
@@ -292,6 +328,10 @@
 
   .table-row-clickable {
     cursor: pointer;
+  }
+
+  .table-column-hidden {
+    display: none;
   }
 
   .table-row-clickable:focus-visible {
