@@ -2,12 +2,17 @@
 based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/sinha-sahil/polymorph-ui-components/compare/0.14.0...HEAD)
+## [Unreleased](https://github.com/sinha-sahil/polymorph-ui-components/compare/0.15.0...HEAD)
 
-- add button size, hover colour, disabled colour and divider variables
-- add separate decrement and increment colours
-- defaults match the current rendering, so existing usage is unchanged
-- docs: document the new variables
+- derive the knob's top from the track and ball heights instead of a fixed 1px
+- --toggle-slider-before-top still overrides it; default sizes still give 1px
+- drop the 1px bottom default, since top and height already place the knob
+- demo: the large switch no longer needs an explicit top
+- docs: document the derived top
+
+Co-Authored-By: Claude Opus 5.5 &lt;noreply@anthropic.com&gt;
+
+## [0.15.0](https://github.com/sinha-sahil/polymorph-ui-components/compare/0.14.0...0.15.0) - 15 December 2026
 
 ## [0.14.0](https://github.com/sinha-sahil/polymorph-ui-components/compare/0.13.0...0.14.0) - 15 December 2026
 
