@@ -1,4 +1,5 @@
 import type { CustomValidator, InputDataType, TextTransformer, ValidationState } from '$lib/types';
+import type { Snippet } from 'svelte';
 import type { HTMLInputAttributes } from 'svelte/elements';
 
 export type InputProperties = OptionalInputProperties &
@@ -26,6 +27,7 @@ export type OptionalInputProperties = {
   max?: number;
   actionInput?: boolean;
   useTextArea?: boolean;
+  icon?: Snippet;
   autoComplete?: HTMLInputAttributes['autocomplete'];
   name?: string;
   id?: string;
