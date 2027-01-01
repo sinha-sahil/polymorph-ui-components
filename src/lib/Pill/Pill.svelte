@@ -9,6 +9,7 @@
     dismissLabel = 'Dismiss',
     disabled = false,
     testId,
+    icon,
     dismissIcon,
     onclick,
     ondismiss,
@@ -53,6 +54,11 @@
   aria-disabled={interactive && disabled ? true : null}
   data-pw={testId}
 >
+  {#if typeof icon === 'function'}
+    <span class="pill-icon">
+      {@render icon()}
+    </span>
+  {/if}
   <span class="pill-text">{text}</span>
   {#if dismissible}
     <div class="pill-dismiss">
@@ -99,6 +105,13 @@
   .pill.disabled {
     opacity: var(--pill-disabled-opacity, 0.4);
     cursor: var(--pill-disabled-cursor, not-allowed);
+  }
+
+  .pill-icon {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: var(--pill-icon-color, currentColor);
   }
 
   .pill-text {

@@ -1,6 +1,6 @@
 # Pill
 
-A small rounded label used for categorization, tagging, or filtering. Supports an optional dismiss button that lets users remove the pill. Text is automatically truncated with an ellipsis when it exceeds the maximum width.
+A small rounded label used for categorization, tagging, or filtering. Supports an optional icon before the text and an optional dismiss button that lets users remove the pill. Text is automatically truncated with an ellipsis when it exceeds the maximum width.
 
 ## Usage
 
@@ -10,6 +10,27 @@ A small rounded label used for categorization, tagging, or filtering. Supports a
 </script>
 
 <Pill text={'...'} />
+```
+
+### With an Icon
+
+Pass an `icon` snippet to show content before the text, such as a status dot.
+
+```svelte
+<Pill text="Live">
+  {#snippet icon()}
+    <span class="dot"></span>
+  {/snippet}
+</Pill>
+
+<style>
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #16a34a;
+  }
+</style>
 ```
 
 ### Theming with Classes
@@ -65,9 +86,10 @@ Define variant classes in your app's CSS that set Pill CSS variables, then pass 
 
 Svelte 5 Snippet props — pass content blocks to the component.
 
-| Snippet     | Type      | Description                               |
-| ----------- | --------- | ----------------------------------------- |
-| dismissIcon | `Snippet` | Custom icon for the dismiss/close button. |
+| Snippet     | Type      | Description                                                                                                                             |
+| ----------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| icon        | `Snippet` | Content shown before the text, e.g. a status dot. |
+| dismissIcon | `Snippet` | Custom icon for the dismiss/close button.                                                                                               |
 
 ## Events
 
@@ -90,10 +112,11 @@ Override these custom properties to theme the component.
 | `--pill-padding`             | `6px 10px`                                | padding          | Inner padding of the pill.                                                |
 | `--pill-border-radius`       | `999px`                                   | border-radius    | Corner rounding of the pill (999px creates a fully rounded shape).        |
 | `--pill-border`              | `none`                                    | border           | Border style of the pill.                                                 |
-| `--pill-gap`                 | `4px`                                     | gap              | Spacing between the text and the dismiss button.                          |
+| `--pill-gap`                 | `4px`                                     | gap              | Spacing between the icon, the text and the dismiss button.                |
 | `--pill-cursor`              | `pointer`                                 | cursor           | Cursor style when hovering over the pill.                                 |
 | `--pill-max-width`           | `-`                                       | max-width        | Maximum width of the pill. Text is truncated with ellipsis when exceeded. |
 | `--pill-text-overflow`       | `ellipsis`                                | text-overflow    | How overflowing text is displayed (e.g., ellipsis or clip).               |
+| `--pill-icon-color`          | `currentColor`                            | color            | Color of the icon.                                                        |
 | `--pill-hover-background`    | `var(--pill-background, #e4e4e7)`         | background-color | Background color when hovering over the pill.                             |
 | `--pill-hover-color`         | `var(--pill-color, currentColor)`         | color            | Text color when hovering over the pill.                                   |
 | `--pill-disabled-opacity`    | `0.4`                                     | opacity          | Opacity of the pill when disabled.                                        |
