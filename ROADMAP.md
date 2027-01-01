@@ -39,6 +39,7 @@
 | 21 | Description | :x: | Heading + subheading block for contextual information |
 | 22 | Entity | :x: | Two-column row with content on the left and actions on the right |
 | 23 | Gauge | :white_check_mark: | Circular visual indicator for percentages |
+| 61 | Sparkline | :white_check_mark: | Small trend chart from a list of numbers, drawn as a line or as bars |
 | 24 | Pill | :white_check_mark: | Small rounded label for categorization or filtering |
 | 25 | Snippet | :white_check_mark: | Copyable command-line code snippet |
 | 26 | Keyboard Input | :white_check_mark: | Renders keyboard shortcut badges (e.g. `Ctrl+K`) |

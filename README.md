@@ -286,6 +286,7 @@ Now you can ask: _"Using the polymorph-ui MCP, theme the Select to match my bran
 | **Banner**                                 | Notification banner with icon snippet, link text, and dismiss.          | [docs](docs/Banner.md)   |
 | **Progress**                               | Animated progress bar (determinate / indeterminate) with optional milestones. | [docs](docs/Progress.md) |
 | **Gauge**                                  | Full-circle ring gauge (0–100) with animated SVG arc.                   | [docs](docs/Gauge.md)    |
+| **Sparkline**                              | Small trend chart from a list of numbers, as a line or as bars.          | [docs](docs/Sparkline.md) |
 | **Loader** / **LoadingDots** / **Shimmer** | Spinner, animated dots, and skeleton shimmer — all CSS-variable themed. | [docs](docs/Loader.md)   |
 | **Confetti**                               | One-shot burst from the top, middle, bottom or sides; skipped under reduced motion. | [docs](docs/Confetti.md) |
 | **Countdown**                              | Bar that drains over a duration, then fires `oncountdownend`.            | [docs](docs/Countdown.md) |
