@@ -1,6 +1,6 @@
 # Banner
 
-A notification banner with optional icon snippet, text content, inline link text, right content slot, and a dismissible close button. Supports click interaction with keyboard accessibility (Enter/Space triggers click, `role="button"` + `tabindex` added automatically when `onclick` is provided). Uses a `slide` transition when showing/hiding. The `visible` prop is bindable for two-way dismiss state control. Good for promotional messages, alerts, or announcements.
+A notification banner with optional icon snippet, text or rich (`children`) content, inline link text, right content slot, and a dismissible close button. Supports click interaction with keyboard accessibility (Enter/Space triggers click, `role="button"` + `tabindex` added automatically when `onclick` is provided). Uses a `slide` transition when showing/hiding. The `visible` prop is bindable for two-way dismiss state control. Good for promotional messages, alerts, or announcements.
 
 ## Usage
 
@@ -28,6 +28,30 @@ A notification banner with optional icon snippet, text content, inline link text
 </Banner>
 ```
 
+### With Rich Content
+
+Pass `children` instead of `text` for formatted content.
+
+```css
+/* app.css */
+.view-only-banner {
+  --banner-border-radius: 10px;
+  --banner-background: #eef6ff;
+  --banner-box-shadow: inset 0 0 0 1px rgba(2, 104, 168, 0.3);
+  --banner-justify-content: flex-start;
+  --banner-white-space: normal;
+}
+```
+
+```svelte
+<Banner classes="view-only-banner">
+  {#snippet icon()}
+    <svg>...</svg>
+  {/snippet}
+  <strong>View only.</strong> You can see these settings but not change them.
+</Banner>
+```
+
 ### With Right Content
 
 ```svelte
@@ -42,7 +66,8 @@ A notification banner with optional icon snippet, text content, inline link text
 
 | Prop        | Type      | Required | Default | Description                                                                                                                                                                                                                |
 | ----------- | --------- | -------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| text        | `string`  | Yes      | `-`     | The main banner message text.                                                                                                                                                                                              |
+| text        | `string`  | No       | `-`     | The main banner message text. Ignored when `children` is given. |
+| children    | `Snippet` | No       | `-`     | Rich content shown in place of `text`. |
 | icon        | `Snippet` | No       | `-`     | Svelte 5 Snippet for a custom icon displayed to the left of the text. Replaces the old `string` image URL prop.                                                                                                            |
 | linkText    | `string`  | No       | `-`     | Optional link text appended inline after the main text, styled via `--banner-link-color` (defaults to `currentColor`).                                                                                                     |
 | dismissible | `boolean` | No       | `false` | Whether to show a close/dismiss button on the right side of the banner.                                                                                                                                                    |
@@ -56,6 +81,7 @@ Svelte 5 Snippet props — pass content blocks to the component.
 
 | Snippet      | Type      | Description                                                                                                                              |
 | ------------ | --------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| children     | `Snippet` | Rich content shown in place of `text`. |
 | icon         | `Snippet` | Custom icon content displayed to the left of the text. Rendered inside a flex container with configurable size via `--banner-icon-size`. |
 | rightContent | `Snippet` | Custom content on the right side of the banner, before the dismiss button.                                                               |
 | dismissIcon  | `Snippet` | Custom icon for the dismiss button. Defaults to a built-in close (X) SVG.                                                                |
@@ -85,6 +111,8 @@ Override these custom properties to theme the component.
 | `--banner-font-weight`              | `500`                | font-weight      | Font weight of the banner text.                                           |
 | `--banner-line-height`              | `1.3`                | line-height      | Line height of the banner text.                                           |
 | `--banner-border-bottom`            | `none`               | border-bottom    | Bottom border of the banner.                                              |
+| `--banner-border-radius`            | `0`                  | border-radius    | Corner radius of the banner.                                              |
+| `--banner-box-shadow`               | `none`               | box-shadow       | Box shadow of the banner.                                                 |
 | `--banner-cursor`                   | `pointer`            | cursor           | Cursor style when hovering the banner.                                    |
 | `--banner-position`                 | `sticky`             | position         | CSS position of the banner (sticky sticks to viewport on scroll).         |
 | `--banner-top`                      | `0`                  | top              | Top position of the banner.                                               |
