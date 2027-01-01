@@ -11,7 +11,12 @@
   import chevronRightSvg from '$lib/assets/chevron-right-lg.svg?raw';
   import editSvg from '$lib/assets/edit.svg?raw';
   import deleteSvg from '$lib/assets/delete.svg?raw';
-  import { activeElementOf, deepActiveElement, lockDocumentScroll } from '$lib/utils';
+  import {
+    activeElementOf,
+    deepActiveElement,
+    lockDocumentScroll,
+    trackFocusReturn
+  } from '$lib/utils';
 
   let {
     images,
@@ -60,16 +65,15 @@
       openerElement = active;
     }
     const unlockScroll = lockDocumentScroll();
+    const returnFocus = trackFocusReturn(node);
     tick().then(() => {
       node.focus();
     });
     return {
       destroy() {
         unlockScroll();
-        if (openerElement !== null) {
-          openerElement.focus();
-          openerElement = null;
-        }
+        returnFocus(openerElement);
+        openerElement = null;
       }
     };
   }

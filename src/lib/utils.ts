@@ -390,6 +390,69 @@ export function focusableElements(container: Element): HTMLElement[] {
   return found;
 }
 
+/**
+ * @description The parent of `node` in the composed tree, following slots and shadow hosts.
+ */
+function composedParent(node: Node): Node | null {
+  if (node instanceof Element && node.assignedSlot !== null) {
+    return node.assignedSlot;
+  }
+  if (node instanceof ShadowRoot) {
+    return node.host;
+  }
+  return node.parentNode;
+}
+
+/**
+ * @description Whether `node` is inert, itself or through an ancestor in the composed tree.
+ */
+function isInert(node: Node): boolean {
+  for (let current: Node | null = node; current !== null; current = composedParent(current)) {
+    if (current instanceof HTMLElement && current.inert) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * @description The ancestors of `node` in the composed tree, nearest first.
+ */
+function composedAncestors(node: Node): Node[] {
+  const ancestors: Node[] = [];
+  for (let current = composedParent(node); current !== null; current = composedParent(current)) {
+    ancestors.push(current);
+  }
+  return ancestors;
+}
+
+/**
+ * @description Whether focus went away with a closed dialog rather than being moved by the user.
+ */
+function isFocusLost(dialogAncestors: Node[]): boolean {
+  const active = deepActiveElement();
+  return (
+    active === null ||
+    active === document.body ||
+    dialogAncestors.includes(active) ||
+    isInert(active) ||
+    (active instanceof HTMLElement && !isRendered(active))
+  );
+}
+
+/**
+ * @description Call when a dialog opens. The returned function, called on close,
+ * moves focus back to `opener` only if focus was lost along with the dialog.
+ */
+export function trackFocusReturn(dialog: Node): (opener: HTMLElement | null) => void {
+  const ancestors = composedAncestors(dialog);
+  return (opener) => {
+    if (opener !== null && opener.isConnected && isFocusLost(ancestors)) {
+      opener.focus();
+    }
+  };
+}
+
 let scrollLocks = 0;
 let releaseDocumentScroll: (() => void) | null = null;
 
