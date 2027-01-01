@@ -3,6 +3,8 @@ export type StepperProperties = {
   currentStepIndex: number;
   classes?: string;
   testId?: string;
+  ariaLabel?: string;
+  waiting?: boolean;
   onhandlestepclick?: (event: { selectedIndex: number }) => void;
 };
 

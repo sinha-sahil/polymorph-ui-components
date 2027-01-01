@@ -7,6 +7,8 @@
       currentStepIndex: { type: 'Number', reflect: true, attribute: 'current-step-index' },
       classes: { type: 'String' },
       testId: { type: 'String', attribute: 'test-id' },
+      ariaLabel: { type: 'String', attribute: 'aria-label' },
+      waiting: { type: 'Boolean' },
       onhandlestepclick: { type: 'Object' }
     }
   }}
