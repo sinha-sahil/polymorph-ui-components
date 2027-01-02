@@ -306,9 +306,9 @@ Every component exposes a `classes` prop (`classes?: string`) that attaches dire
 <Button classes="my-custom-class another-class" text="Click me" />
 
 <!-- Renders as -->
-<div class="button-container my-custom-class another-class">
+<span class="button-container my-custom-class another-class">
   <button>Click me</button>
-</div>
+</span>
 ```
 
 ### Implementation Pattern

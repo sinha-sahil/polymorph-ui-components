@@ -6,13 +6,17 @@
   let announced = $derived(typeof label === 'string' && label.length > 0);
 </script>
 
-<div class="loader {classes ?? ''}" role={announced ? 'status' : null} data-pw={testId}>
+<span class="loader {classes ?? ''}" role={announced ? 'status' : null} data-pw={testId}>
   {#if announced}
     <span class="loader-label">{label}</span>
   {/if}
-</div>
+</span>
 
 <style>
+  :where(.loader) {
+    display: block;
+  }
+
   .loader {
     font-size: var(--loader-font-size, 10px);
     text-indent: var(--loader-text-indent, -9999em);

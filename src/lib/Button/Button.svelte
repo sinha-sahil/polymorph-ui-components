@@ -42,9 +42,9 @@
   }
 </script>
 
-<div class="button-container {classes ?? ''}">
+<span class="button-container {classes ?? ''}">
   {#if showProgressBar}
-    <div class="button-progress-bar"></div>
+    <span class="button-progress-bar"></span>
   {/if}
   <button
     bind:this={buttonElement}
@@ -61,22 +61,26 @@
     {role}
   >
     {#if showLoader && loaderType === 'Circular'}
-      <div class="button-loader"><Loader /></div>
+      <span class="button-loader"><Loader /></span>
     {/if}
     {#if typeof icon === 'function'}
-      <div class="button-icon">{@render icon()}</div>
+      <span class="button-icon">{@render icon()}</span>
     {/if}
     {#if typeof text === 'string' && text.length > 0}
       <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-      <div class="button-text">{@html text}</div>
+      <span class="button-text">{@html text}</span>
     {/if}
     {#if typeof children === 'function'}
       {@render children()}
     {/if}
   </button>
-</div>
+</span>
 
 <style>
+  :where(.button-container) {
+    display: block;
+  }
+
   .button-container {
     position: relative;
     width: var(--button-width, fit-content);

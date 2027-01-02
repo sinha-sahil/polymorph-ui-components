@@ -32,6 +32,8 @@ An action button that supports two loader modes: a circular spinner overlay or a
 </Button>
 ```
 
+> **Breaking:** up to 0.15.1 the wrapper and the icon, text and loader parts were `div`s. They are `span`s now, because HTML allows no `div` inside a `button` or a paragraph. Style it by class (`.my-class`), not by tag (`div.my-class`), and check your rules for plain `span`s: they match it now. A `display` set inside a CSS `@layer` no longer wins over the component's own; set it outside the layer.
+
 ## Props
 
 | Prop            | Type                              | Required | Default    | Description                                                                                                                                                                                                                |
