@@ -17,7 +17,7 @@
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-<div
+<span
   class="icon-container {classes ?? ''}"
   class:interactive
   onclick={interactive ? onclick : null}
@@ -33,9 +33,9 @@
     <img src={icon} alt="" />
   {/if}
   {#if typeof text === 'string' && text.length > 0}
-    <div class="icon-text">{text}</div>
+    <span class="icon-text">{text}</span>
   {/if}
-</div>
+</span>
 
 <style>
   .icon-container {

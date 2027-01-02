@@ -14,6 +14,8 @@ A rotating circular spinner with a gradient foreground that transitions from `--
 <Loader label="Updating quantity" />
 ```
 
+> **Breaking:** up to 0.15.1 the loader was a `div`. It is a `span` now, so it is valid inside a `button` or a paragraph. Style it by class (`.my-class`), not by tag (`div.my-class`), and check your rules for plain `span`s: they match it now. A `display` set inside a CSS `@layer` no longer wins over the component's own; set it outside the layer.
+
 ## Props
 
 | Prop    | Type     | Required | Default | Description                                                                                                                                                            |
